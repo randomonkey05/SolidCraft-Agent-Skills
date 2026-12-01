@@ -23,14 +23,14 @@ Use with `solidcraft-modeling` (commands), `solidcraft-tutorial-recipes` (valida
 
 ## 3. Build safely
 - Save a checkpoint before every risky step. The app can hang for more than 60 s and restart, losing the whole design with no crash report.
-- Avoid coincident cylindrical faces (do not pre-cut a hole and then add a ring of the same radius). Avoid coplanar booleans: overlap the tool, or make the solid longer and intersect afterwards.
-- Do every feature in the drawing, fillets included, rather than skipping them to save time. Pick the fillet regime first (see `solidcraft-robust-build-order`), do one risky fillet per call, and checkpoint first.
+- On SolidCraft 0.24-0.30, avoid coincident cylindrical faces (a ring of the same radius as a pre-cut hole) and coplanar booleans (overlap the tool, or make the solid longer and intersect afterwards). On 0.53 both build directly; see `solidcraft-speed-modeling-lessons` section 0.
+- Do every feature in the drawing, fillets included, rather than skipping them to save time. Pick the fillet regime first (see `solidcraft-robust-build-order`), checkpoint first, and on versions before 0.40 do one risky fillet per call (on 0.53 several fillets in one batch finished in seconds).
 - Use `fit:"reduce"` on a fillet only when the exact radius fails, and record the reduced value.
 - A failed batch rolls everything back. Fix only the failing step and resend.
-- If a call hangs: check `running` once and tell the user. Do not poll with `sleep` and do not queue more commands. After a restart, reopen the checkpoint and never repeat the same boolean more than once.
+- If a call hangs: check `pending` once and tell the user. Do not poll with `sleep` and do not queue more commands. After a restart, reopen the checkpoint and never repeat the same boolean more than once.
 
 ## 4. Verify and deliver
-- `measure` the volume, mass and bounding box against the plan, and take an isometric screenshot (plus the underside if relevant). Fix problems before reporting.
+- `measure` the volume, mass and bounding box against the plan, and make an isometric picture (`view.isometric`, then `render.start {}` and `render.export {path, job}`; plus the underside if relevant). Fix problems before reporting.
 - For timed tests, note the start time at file creation and at the final save. Report the time, the number of features (sketches counted separately), crashes or restarts, missing items and assumptions in a notes file next to the model.
 - Suggested delivery convention: one folder per model holding the design file, `.3mf`, `.stl` and a preview image. New versions go in the same folder under a new name (`_v2`). Flag checkpoint files.
 

@@ -1,6 +1,6 @@
 # SolidCraft-Agent-Skills
 
-**Version 0.24 (initial release).** The version number follows the SolidCraft release these skills were written and checked against. This is an early, evolving collection, not a finished one. Expect gaps, and expect failures on complex geometry (see the lessons below).
+**Version 0.53.** The version number follows the SolidCraft release these skills were last checked against (first written for 0.24). The workaround skills were retested on 0.53 (solidcore kernel): most workarounds are no longer needed, see `solidcraft-speed-modeling-lessons` section 0, and the MCP tool names follow the 0.53 server (table in `solidcraft-modeling/reference.md`). This is an early, evolving collection, not a finished one. Expect gaps, and expect failures on complex geometry (see the lessons below).
 
 Skills for AI agents (Claude and others that read the [Agent Skills](https://agentskills.io) format) that model in [SolidCraft](https://github.com/tangency-labs/solidcraft) through its MCP server. The repository is updated from time to time. For now the focus is on working around the limitations that come with SolidCraft still being in beta: crashes, app hangs, silently wrong booleans, fillets that fail. Almost every feature is covered by one of these skills.
 
@@ -31,7 +31,7 @@ Contributions are welcome. Found a failure or a workaround? [Open a "New lesson"
 | [`solidcraft-delivery-gate`](skills/solidcraft-delivery-gate/SKILL.md) | is about to call a model, export or drawing finished: fresh, non-empty files that match the last measure, verified vs unverified claims | adapted from mechanical-cad-skills (MIT) |
 | [`solidcraft-hole-fastener-rules`](skills/solidcraft-hole-fastener-rules/SKILL.md) | needs screw holes, tapped holes, counterbores, pockets or spur gears: clearance and tap-drill sizes, edge and web minimums by process, gear formulas (reference data) | adapted from solidworks-automation-skill (MIT) |
 
-The four official skills are copied **unchanged** from SolidCraft 0.24.0 (see [NOTICE](NOTICE)). Three more are adapted from [earthtojake/text-to-cad](https://github.com/earthtojake/text-to-cad) (MIT, see [NOTICE](NOTICE)), and `solidcraft-3d-print-dfm` gained a cross-check against the published limits in the same project. Three more (`solidcraft-requirements-and-sanity`, `solidcraft-delivery-gate`, `solidcraft-hole-fastener-rules`) take ideas from two other MIT projects, rewritten for SolidCraft (see [NOTICE](NOTICE)). The other ten are original to this repository (counting `solidcraft-3d-print-dfm`).
+The four official skills are copied from SolidCraft 0.24.0, with the MCP tool names updated for 0.53 (see [NOTICE](NOTICE)). Three more are adapted from [earthtojake/text-to-cad](https://github.com/earthtojake/text-to-cad) (MIT, see [NOTICE](NOTICE)), and `solidcraft-3d-print-dfm` gained a cross-check against the published limits in the same project. Three more (`solidcraft-requirements-and-sanity`, `solidcraft-delivery-gate`, `solidcraft-hole-fastener-rules`) take ideas from two other MIT projects, rewritten for SolidCraft (see [NOTICE](NOTICE)). The other ten are original to this repository (counting `solidcraft-3d-print-dfm`).
 
 ## Example: a dog-leg mechanism, before and after
 
@@ -78,9 +78,9 @@ Copy-Item -Recurse SolidCraft-Agent-Skills\skills\solidcraft-* $HOME\.claude\ski
 
 ## Known limits
 
-- These skills reduce the failure rate on complex geometry, they do not remove it. Booleans on swept or spherical bodies, shells on thin walls and fillets near knife edges can still hang the app. Save checkpoints.
+- These skills reduce the failure rate on complex geometry, they do not remove it. On 0.53 booleans on swept or spherical bodies and shells no longer hung in the retests, but native drafts beside lofts and fillets on knife edges still fail. Save checkpoints.
 - Values marked (UNVERIFIED), mostly in the 3D-printing skill, are working values that no real print has confirmed yet.
-- Written for SolidCraft 0.24. When a command or behaviour changes, the affected skill needs updating.
+- Written for SolidCraft 0.24 and updated for 0.53. When a command or behaviour changes, the affected skill needs updating.
 
 ## Licence
 

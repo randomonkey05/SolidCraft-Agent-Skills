@@ -1,7 +1,7 @@
 SolidCraft-Agent-Skills
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This repository contains four skills that are copied unchanged from the
+This repository contains four skills that are copied from the
 SolidCraft project (https://github.com/tangency-labs/solidcraft, version 0.24.0,
 commit 9cba66c14d38d17504d0c3efb9e04194435743b7, folder `skills/`):
 
@@ -9,6 +9,14 @@ commit 9cba66c14d38d17504d0c3efb9e04194435743b7, folder `skills/`):
   skills/solidcraft-editing
   skills/solidcraft-checking
   skills/solidcraft-mechanisms
+
+Modifications: notes from later SolidCraft versions were added to some of
+these skills, and in December 2026, in solidcraft-modeling, solidcraft-editing
+and solidcraft-mechanisms the names of the MCP tools were updated for SolidCraft
+0.53 (call_command, find_commands, file.save, render.export and the other
+commands that replaced the removed tools), and solidcraft-modeling/reference.md
+gained a table of the old and new tools. Each modified SKILL.md says so at the
+top. solidcraft-checking keeps its 0.24.0 tool names (it drives the CLI).
 
 SolidCraft is dual-licensed under MIT or Apache-2.0, at the user's option.
 Copyright (c) 2026 SolidCraft contributors. These copies are used under

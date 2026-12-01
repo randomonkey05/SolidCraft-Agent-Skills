@@ -44,7 +44,7 @@ Skip the questions and build straight away, with the assumptions stated at the t
 - Ask only blocking questions. Everything assumable goes into the assumptions list instead.
 
 ### 1.4 Hard gate
-Until the blocking answers arrive, do not call `new_design` or any feature command. Read-only preparation is fine: `inspect_design`, reading attachments, computing the plan and expected volume.
+Until the blocking answers arrive, do not call `file.new` or any feature command. Read-only preparation is fine: `inspect_design`, reading attachments, computing the plan and expected volume.
 
 After the answers, anything still unknown becomes a written assumption and the related claims stay Inferred or Unverified. If the user says to assume, or nobody is present to answer, take the most reasonable reading, put the assumptions at the top of the reply, and carry on. The exception is a decision that cannot be undone and could reasonably go either way: do the preparation, set out the decision, and stop there.
 
@@ -79,7 +79,7 @@ Before calling a no-reference design finished, fill the rows that apply. Each ro
 Do not invent process numbers: take them from the process skills above, from `solidcraft-hole-fastener-rules` or from the user's data. Ribs, fillets and holes added for looks are not a load path.
 
 ## 4. Claim labels
-- **Verified**: measured or inspected in the final design (`measure`, `body_topology`, `set_parameter` test, section or top-view screenshot).
+- **Verified**: measured or inspected in the final design (`measure`, `body_topology`, `parameters.change` test, section or top-view screenshot).
 - **Inferred**: plausible from geometry or common practice, not measured.
 - **Unverified**: missing load, material grade, tolerance, or the real mating part.
 

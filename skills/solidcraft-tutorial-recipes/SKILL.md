@@ -10,7 +10,7 @@ Public SolidCraft video tutorials teach the GUI. Every recipe below was re-run t
 ## GUI -> MCP mapping
 | GUI step | MCP |
 |---|---|
-| New design | `new_design` (ask first if the open design has unsaved work) |
+| New design | `file.new {name}` (`new_tab: true` keeps the open design; otherwise ask first if it has unsaved work) |
 | Create sketch on the Right / Front / Top plane | `sketch.create plane` `YZ` / `XZ` / `XY`. On XZ the sketch y axis is -Z, so for a profile drawn upright use a custom plane `{origin:[0,0,0], x_dir:[1,0,0], y_dir:[0,0,1]}` (normal -Y) |
 | Sketch on a top face or offset plane | `sketch.create {plane:"XY", offset:10}` or `construct.plane.offset` |
 | Draw a line chain with horizontal/vertical constraints | `sketch.line {points:[[..],..]}` (`points`, not p0/p1; tested on 0.29.0). A polyline already gets horizontal and vertical constraints where lines are axis-aligned. Give exact coordinates instead of constrain-and-dimension steps |
@@ -41,7 +41,7 @@ These come from the SolidCraft release videos and notes. Treat them as GUI facts
 - **Equation curve (0.27):** parametric form with X(t), Y(t), start, end, tolerance, e.g. X = body_width*t, Y = body_depth + wave_amp*sin(2*pi*t); close the profile with three lines and extrude.
 - **Interface only:** toggle radius/diameter on a dimension, Shift+R (repeat last command, default shortcut), freehand lasso selection, settings profiles, status bar, view angles readout, CGA and one-bit themes, saved render shots (look / light / frame / output stages).
 - **Point clouds (0.26):** insert a PLY as a reference display; it is not a scan-to-solid tool.
-- **Copy and paste between designs (0.27, 0.28, 0.29):** the 0.27 video shows a component paste refused with an unknown parameter when it only appears inside an equation, and the workaround of creating that parameter in the empty destination first. My own attempt failed with "nothing copied" because `new_design` clears the clipboard; paste inside the same design works. Cross-design paste is NOT confirmed.
+- **Copy and paste between designs (0.27, 0.28, 0.29):** the 0.27 video shows a component paste refused with an unknown parameter when it only appears inside an equation, and the workaround of creating that parameter in the empty destination first. My own attempt failed with "nothing copied" because `new_design` (now `file.new`) cleared the clipboard on 0.29; paste inside the same design works. Cross-design paste is NOT confirmed.
 - **0.28:** flat pattern DXF organises cutting geometry, bend directions and bend notes; select several holes in one operation; infinite construction lines.
 
 ## Validated recipes (mm)

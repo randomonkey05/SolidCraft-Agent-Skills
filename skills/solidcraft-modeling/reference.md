@@ -1,11 +1,33 @@
 # SolidCraft command reference for agents
 
-These are the shapes of the commands a part build needs, so an agent rarely has to call `list_commands`. The worked example at the end runs in CI (`skill_reference_example_builds_as_documented` in `crates/mcp/src/tests.rs`).
+These are the shapes of the commands a part build needs, so an agent rarely has to call `find_commands`. The worked example at the end runs in CI (`skill_reference_example_builds_as_documented` in `crates/mcp/src/tests.rs`).
 
 - Lengths are in mm.
 - Lengths take a unit suffix, in parameters and in feature fields: `"16 in"` is 406.4 mm, and `length:"1 in"` works in `solid.box`. `measure` still reports mm.
 - Angles inside expressions take units: `"30 deg"`.
 - Any numeric field can be an expression that names parameters: `"w/2 - wall - 6"`.
+
+## MCP tools in SolidCraft 0.53 (bridged to the app)
+
+The 0.53 server exposes eight tools: `batch`, `call_command`, `find_commands`, `measure`, `body_topology`, `inspect_design`, `pending` and `skill_reference`. Everything else is a command id, run with `call_command {"id", "params"}` or as a `batch` step. Older notes and the bundled skills may still name the removed tools:
+
+| Old tool | 0.53 |
+|---|---|
+| `execute {command, params}` | `call_command {id, params}` |
+| `list_commands`, `describe_command` | `find_commands {query, detail?}` |
+| `new_design` | `file.new {name, new_tab?}` (`new_tab: true` keeps the open design) |
+| `open` | `doc.open {path, new_tab?}` |
+| `save` | `file.save {}` / `file.save_as {path, format?: "json"}` |
+| `export` | `file.export {path}`, `file.save_mesh {path}` (3mf/stl), `file.export_step` |
+| `screenshot` | `view.isometric` / `view.top` / `view.apply`, then `render.start {}` and `render.export {path, job}` (a 1024 x 768 PNG) |
+| `undo`, `redo` | `edit.undo`, `edit.redo` |
+| `set_parameter` | `parameters.change {name, expression}` (`parameters.add` for a new one) |
+| `check_parameters` | `inspect.parameter_variants {variants}` |
+| `compare_picture` | `inspect.compare_picture` |
+| `crash_reports` | `diagnostics.crash_reports`, `diagnostics.crash_report {id}` |
+| `running`, `cancel` | `pending` (waits up to 60 s for a request still running); cancel from the app's operations panel |
+
+**Several open designs:** after `file.new` or `doc.open` with `new_tab: true`, check `document.list` and call `document.activate {document_id}` before editing. Seen on 0.53: a `batch` with `edit.undo` and `file.save` acted on another open tab than the `call_command` calls just before it.
 
 ## Sketch planes: where sketch (x, y) lands in the world
 
@@ -92,7 +114,7 @@ Distances are unsigned. Draw the geometry on the correct side first, and the dim
   2. Repeat it with `solid.pattern.circular {"features":["BoltHole"],"axis":"Z","count":"n"}`.
 
   Both the radius and the count follow their parameters.
-- **Parameter changes:** for one change, call `set_parameter {"name":"L","value":"120 mm"}`. For several, use one `batch` of `parameters.change` steps instead of one `set_parameter` call each.
+- **Parameter changes:** for one change, call `call_command parameters.change {"name":"L","expression":"120 mm"}`. For several, use one `batch` of `parameters.change` steps (with `coalesce_parameters: true` for one rebuild).
 - **Primitive booleans:** a `solid.box` or `solid.cylinder` cut that touches curved faces of the target can fail with `the exact fallback ... takes planar faces only`. Use a sketch profile and an extrude cut instead, for example a slot sketch rather than a box plus 2 cylinders.
 
 ## Worked example: parametric plate with 4 counterbored holes (1 batch)
@@ -123,28 +145,28 @@ Distances are unsigned. Draw the geometry on the correct side first, and the dim
 - Each hole: `π*1.7²*(T-3.3) + π*3.25²*3.3`
 - Total: 23335.2 mm³, with 22 faces.
 
-After `set_parameter L=120` the volume is 35335.2 mm³, and the holes stay in the corners.
+After `parameters.change L=120` the volume is 35335.2 mm³, and the holes stay in the corners.
 
 ## Reading `measure`
 
 - **Tolerance:** analytic and measured volumes agree to about 0.001-0.01%, so treat a gap that small as a match. Long shallow arcs measure worse, about 0.1% (R 1000 mm over 20 degrees).
 - **Face counts:** compare the logical `faces`, not the larger `kernel.faces`.
-- **Reply types:** `set_parameter` returns `recomputed` as a number. A batch reply echoes every step.
+- **Reply types:** `parameters.change` returns `recomputed` as a number. A batch reply echoes every step.
 - **Boolean warning:** a feature `warning` such as `Boolean retry: temporary coincident-face separation up to 2.050000e0 mm per face` means the kernel nudged faces that coincide. A join flush on a face, such as a cylinder joined onto the floor of a shelled box, or a tapered cut that starts on a face, does not log it. When the volume still matches your number the warning is harmless. When it does not, the retry may have left the geometry wrong, with no error. A standoff built as a joined cylinder with a cut pilot hole, patterned together, reports `tool displacement` (moving a tool by about 2e-4 mm) but its volume agrees with the analytic growth; a boss with its hole as one ring profile (two concentric circles, extrude the ring) builds without a warning at every height tried (3 to 20 mm).
 
 ## Reply cost (0.8, plate example)
 
 | Call | Size |
 |---|---|
-| `list_commands {}` | **Over 100 KB.** Never call it unfiltered; filter on a distinctive word such as `"hole"` or `"slot"`. |
+| `find_commands {query}` | Returns the 5 best matches (`limit` up to 25, `detail: true` for the full parameter notes). Search with a distinctive word such as `"hole"` or `"slot"`. |
 | `body_topology` | 25-45 KB |
 | `inspect_design {}` | 12 KB, and it grows with the sketches |
 | `inspect_design {"measure":false,"sketches":false}` | 4 KB for one part: parameters, timeline errors, bodies. About 65 B more per body (14 KB at 210 bodies) |
 | `sketch.inspect` | 5 KB per small sketch |
 | `parameters.list {"filter":"feature"}` | 3 KB |
-| `measure {}` | about 0.9 KB per body: volume, bbox, COM, face/edge/vertex counts. On a large design, `execute inspect.measure {"bodies":[...]}` measures only the listed bodies |
+| `measure {}` | about 0.9 KB per body: volume, bbox, COM, face/edge/vertex counts. On a large design, `call_command inspect.measure {"bodies":[...]}` measures only the listed bodies |
 | `sketch.solve` | under 100 B: dof, status, profile count |
-| `screenshot {"source":"model","width":480,"height":320}` | one small image. Without `source`, a bridged server returns the whole app window and ignores the size. |
+| `render.start {}` then `render.export {path, job}` | a 1024 x 768 PNG of the current camera (set it with `view.isometric`, `view.top`, `view.apply`). The 0.53 MCP has no `screenshot` tool; in a desktop session, computer use can also capture the window. |
 
 ## Errors
 
@@ -159,6 +181,6 @@ After `set_parameter L=120` the volume is 35335.2 mm³, and the holes stay in th
 | `an edge is a point [x,y,z], {point} or {body, index}` | An edge pick contained an expression. Use plain numbers. |
 | `boolean Cut: the operation failed ... planar faces only` | See "Primitive booleans" above. |
 
-## Camera (`view.apply`, `screenshot camera`) (tested on 0.29.0)
+## Camera (`view.apply`, the camera `render.start` uses) (tested on 0.29.0)
 - Observer azimuth = -90 deg - yaw. Front view yaw 0, left +pi/2, right -pi/2, back pi; iso is yaw -pi/4, pitch 0.615.
 - `camera: {target, yaw, pitch, distance, fov?}` (radians, mm). A row of parts about 600 mm long fitted in the frame with distance about 650 and pitch 0.45.

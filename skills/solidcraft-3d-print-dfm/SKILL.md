@@ -28,7 +28,7 @@ Written for a 0.4 mm nozzle on a Bambu Lab A1 mini (180 x 180 x 180 mm bed). The
 - Bodies that must stay separate must not touch: keep them as separate bodies (no join) and check with `measure` that they do not overlap.
 
 ## SolidCraft build notes
-- Build prisms from side profiles (sketch on the YZ or XZ plane) extruded symmetrically. Avoid cones plus spheres (drafts and spherical faces hang the boolean kernel, see `solidcraft-sweep-and-boolean-hangs`).
+- Build prisms from side profiles (sketch on the YZ or XZ plane) extruded symmetrically. Before SolidCraft 0.40, cones plus spheres (drafts and spherical faces) could hang the boolean kernel; on 0.53 a drafted cone plus a sphere joined in milliseconds.
 - Joins need real overlap. If a join reports that it cannot preserve the original faces, draw one combined profile instead of joining.
 - Check polygon vertex order: a self-crossing polygon becomes two profiles.
 - Export one folder per model with the design file, `.3mf`, `.stl`, a preview image and short notes. 3MF exports one object per body. Bambu Studio then asks whether to load it as one object with several parts: answer yes for assemblies.

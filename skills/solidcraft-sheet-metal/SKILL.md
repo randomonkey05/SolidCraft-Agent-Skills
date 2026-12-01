@@ -55,21 +55,21 @@ Bend maths: BA = (R + K*t) * angle_rad. The outer setback at 90 deg = R + t. Fla
 - A sketch plane's normal is x_dir x y_dir, and a cut with a positive distance goes along that normal. Use a negative distance (or flip the plane) when the cut changes no bodies. A new-body extrude may ignore `flip`: measure the bbox.
 
 ## 6. Fitting to a target flat pattern
-- Measure the flat size with `sheet.unfold` plus `measure` bbox, then `undo`. Never read `sheet.flat_pattern` in full unless the part is small (it is short for simple parts: `bends`, `bend_zones`, `flat_size_mm`). If needed pick only `flat_size_mm` and the bends.
+- Measure the flat size with `sheet.unfold` plus `measure` bbox, then `edit.undo`. Never read `sheet.flat_pattern` in full unless the part is small (it is short for simple parts: `bends`, `bend_zones`, `flat_size_mm`). If needed pick only `flat_size_mm` and the bends.
 - Flat length is linear in the flange heights: adjust the last flange by (current - target). On the bracket a lip of 9.458 gave 103.217.
 - Keep an 8 mm straight run between a bend edge and the start of a diagonal (acute corners trim the flange). Slots must lie in the flat part (the flat starts at the bend line plus half the allowance).
 
 ## 7. Export
-`save`, `sheet.export_dxf {body, path, bend_notes:true}`, `sheet.export_bend_table {body, format:"csv", path}`, `export` as 3mf or stl, and an isometric screenshot. The folder must exist before `save` or `export` (error `its folder does not exist`), so create it first.
+`file.save_as {path}`, `sheet.export_dxf {body, path, bend_notes:true}`, `sheet.export_bend_table {body, format:"csv", path}`, `file.export` (or `file.save_mesh`) as 3mf or stl, and an isometric picture (`render.start`, `render.export`). The folder must exist before `file.save_as` or `file.export` (error `its folder does not exist`), so create it first.
 
 Release 0.28 (only from the update video, not tested here): the flat pattern DXF organises cutting geometry, bend directions and bend notes. `bend_notes:true` already asks for the notes; look at the layers of a real export before telling the user how the DXF is organised.
 
 Before sending a flat pattern to a shop, run the manufacturability review in `solidcraft-dfm-review` (generic checks in its `sheet-metal.md`; for SendCutSend, `sendcutsend.md` with per-SKU limits and a DXF measuring script). Build the rule with the shop's bend radius and K factor first, so the flat length matches what they will cut.
 
 ## 8. Traps
-- Device calls time out at about 60 s. Save a checkpoint before risky operations. If a function fails or hangs, do not retry it: call `running` once and tell the user. If every call says no SolidCraft app is listening on 127.0.0.1:7878, the app is closed: ask the user to open it.
-- Name sketches uniquely. Reusing a name after `undo` keeps the old geometry.
-- The hem edge choice and `flip` decide the direction. Verify the bbox after each hem and `undo` if it is wrong.
+- Device calls time out at about 60 s. Save a checkpoint before risky operations. If a function fails or hangs, do not retry it: call `pending` once and tell the user. If every call says no SolidCraft app is listening on 127.0.0.1:7878, the app is closed: ask the user to open it.
+- Name sketches uniquely. Reusing a name after `edit.undo` keeps the old geometry.
+- The hem edge choice and `flip` decide the direction. Verify the bbox after each hem and `edit.undo` if it is wrong.
 - Cylinder or counterbore tools starting coplanar with a face hung the app twice: start 0.5-1 mm inside empty space.
 - Perforate is not geometry. Cut real holes if the B-rep needs them (budget about 700 holes per sheet, see `solidcraft-sheet-metal-flatpack`).
 - Use the counts as a sanity check: after contour, hem and holes the clamp had 10 cylinder faces (`face_types` in `measure`).

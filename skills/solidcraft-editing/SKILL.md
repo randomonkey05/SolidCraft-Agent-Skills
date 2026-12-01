@@ -5,14 +5,16 @@ description: "Use when changing, fixing or extending an existing SolidCraft desi
 
 # SolidCraft editing
 
+> Modified copy: based on the SolidCraft 0.24.0 skill, with notes added by SolidCraft-Agent-Skills and the MCP tool names updated for SolidCraft 0.53 (see the tool table in `solidcraft-modeling/reference.md`).
+
 ## Overview
 Edit an existing design through its parameters instead of rebuilding it. Every sketch dimension and feature input is already a parameter (`d1`, `d2`, ...), so most edits are a `parameters.change` each, sent together in one batch. Map the design with a few compact calls rather than walking the timeline one feature at a time. For command shapes and traps, in SolidCraft's own chat or any MCP client, call `skill_reference {"skill":"solidcraft-modeling"}`. Elsewhere, use `reference.md` from the `solidcraft-modeling` skill.
 
 ## Map the design (3-4 calls)
-1. **Open:** if the design is not open yet, run `open {path}`. When the server is bridged to the app and the current design is `dirty`, ask before opening anything.
-   - `open` of a path that is already open and changed keeps the changed design (tested on 0.29.0: volume and sketches were not reloaded). To get back to the saved file, copy it to a new name and open the copy.
+1. **Open:** if the design is not open yet, run `doc.open {path}` (add `new_tab: true` to keep the current design open). When the server is bridged to the app and the current design is `dirty`, ask before opening anything.
+   - `doc.open` of a path that is already open and changed keeps the changed design (tested on 0.29.0: volume and sketches were not reloaded). To get back to the saved file, copy it to a new name and open the copy.
 2. **Overview:** `inspect_design {"measure":false,"sketches":false}` lists the user parameters, the sketch dimensions (`d1`, `d2`, ... with their expressions), the features in order, and their errors.
-3. **Feature inputs:** `execute parameters.list {"filter":"feature"}` gives every feature input as an object such as `{"name":"d9","expression":"(6) / 2","feature":"Cylinder1","input":"Radius"}`. `inspect_design` leaves these out.
+3. **Feature inputs:** `call_command parameters.list {"filter":"feature"}` gives every feature input as an object such as `{"name":"d9","expression":"(6) / 2","feature":"Cylinder1","input":"Radius"}`. `inspect_design` leaves these out.
    - Match sketch dimensions by expression.
    - If that is ambiguous, `sketch.inspect {sketch}` that one sketch, which also shows its points in world coordinates.
 4. **Baseline:** `measure {}`, so you can predict every change against it.
@@ -27,7 +29,7 @@ Inspect one feature of each kind, not every copy.
 - **A number:** `parameters.change {"name":"d9","expression":"..."}`.
   - **To make a fixed value parametric:** add a user parameter first (`parameters.add standoff_d`), then set each input to an expression of it (`standoff_d/2`).
   - **Several changes:** one `batch`. (Release 0.28 says several parameter changes can be applied together as one rebuild and one undo step: only from the video, not tested here. `batch` with `coalesce_parameters` is the documented way.)
-- **A user parameter:** `set_parameter` or `parameters.change`. Every expression that uses it follows.
+- **A user parameter:** `parameters.change` (or `parameters.add` for a new one). Every expression that uses it follows.
 - **Structure:** `timeline.edit {"feature":..., "set":{...}}`, with the field shapes `timeline.inspect` shows.
 - **A new feature** goes at the end of the timeline. To place it earlier:
   1. `timeline.roll_to {"position":N}`. A position is safer than a name, since a sketch and a feature can share one.
@@ -37,7 +39,7 @@ Inspect one feature of each kind, not every copy.
   Everything after the insert recomputes, and a feature that worked can now fail. Seen: a corner fillet after an inserted chamfer.
   - Seen on 0.29.0: a cut failed with "boolean Cut: the operation failed: no result" once a joined plate was inserted before it, because a vertex of the plate and the edge where a chamfer begins fell exactly on the cut tool's wall and top face. Distances up to 19.9 mm worked, 20 mm or more failed. Moving the cut sketch 0.002 mm (`sketch.move {entities,translate:[0,-0.002]}`) made it pass, with a volume change far below tolerance. Tell the user about such a nudge.
 - **Adding a fillet to an edited design:** the pick snaps to the nearest edge and fails with "no edge at [x,y,z]: nearest edge is N mm away" when an earlier fillet moved the edge (tested on 0.29.0: after three corner fillets the edge midpoint [300,20,40] had moved to [305,20,40]). Re-pick from `body_topology` (edge `mid`) after every fillet or chamfer. Several edges meeting at one vertex can go in one call or one by one; the result is the same.
-- **Risky or multi-step edits:** take `edit.checkpoint` in its own call first. `edit.restore_checkpoint {checkpoint}` goes back exactly. A `batch` rolls itself back; separate `execute` calls do not.
+- **Risky or multi-step edits:** take `edit.checkpoint` in its own call first. `edit.restore_checkpoint {checkpoint}` goes back exactly. A `batch` rolls itself back; separate `call_command` calls do not.
 - **Deleting:** `timeline.dependents {feature}` first. It lists what is deleted with it and what would fail.
 - **Ambiguous wording:** "2 mm higher" on a value written as `wall + 6` can be relative (`wall + 8`) or absolute.
   - Keep the design's intent, which is the relative reading.
@@ -62,19 +64,19 @@ Sketches drawn with `sketch.line` or `sketch.rectangle` come out at dof 4 to 16 
    - If it matches to about 0.01%, you are done.
    - If not, restore the checkpoint, then apply the changes one at a time, measuring after each.
    - A cut or chamfer that leaves the volume unchanged has missed.
-2. **Timeline health:** run `inspect_design {"measure":false,"sketches":false}`. Every `error` and `warning` must be null. If something broke, restore or `undo` before you try anything else.
-3. **Interior features:** take one top-view screenshot, `{"source":"model","view":"top","width":480,"height":320}`. When the server is bridged, `view` also turns the user's camera. The iso view hides standoffs behind the walls.
+2. **Timeline health:** run `inspect_design {"measure":false,"sketches":false}`. Every `error` and `warning` must be null. If something broke, restore or `edit.undo` before you try anything else.
+3. **Interior features:** take one top-view picture: `view.top`, then `render.start {}` and `render.export {path, job}`. When the server is bridged, `view.top` also turns the user's camera. The iso view hides standoffs behind the walls.
 4. **Still parametric:** if the user wants it kept parametric, change one driving size, `measure`, then set it back.
 
 ## When something is already broken
 - **A feature has an `error` after opening:** read it with `timeline.inspect`, fix the input or definition, and recompute.
 - **The app crashed:**
-  - `crash_reports` lists the reports, and `crash_reports {id}` gives the command that crashed.
-  - `execute doc.recovery_list` and then `doc.recover {id}` reopen the autosaved design.
+  - `diagnostics.crash_reports` lists the reports, and `diagnostics.crash_report {id}` gives the command that crashed.
+  - `call_command doc.recovery_list` and then `doc.recover {id}` reopen the autosaved design.
   - Never retry the crashing command unchanged.
 
 ## Save
-`save {"path":"...-v2.solidcraft"}` writes a copy. `save {}` overwrites the opened file; do that only when the user asked for it.
+`file.save_as {"path":"...-v2.sc"}` writes a copy. `file.save {}` overwrites the opened file; do that only when the user asked for it.
 
 **File format and older versions.** SolidCraft 0.29.0 saves `solidcraft/46` (seen in a saved design on 0.29.0). The release videos say 0.28 and earlier cannot open it, and that each release from 0.25 changed the native format (41 in 0.25, 43 in 0.26, 44 in 0.27: only from the videos). Keep the original and save the upgraded design as a new name such as `-v2`; a STEP export keeps solids but not sketches or feature history.
 

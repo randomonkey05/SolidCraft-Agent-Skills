@@ -28,7 +28,7 @@ Tapped holes:
 - The drilled hole must be smaller than the nominal thread; a counterbore must be wider than its through hole.
 - Starting thread depth about 2 x the nominal diameter; check that thread engagement is at least 1.5 x the nominal diameter. A blind drill must be deeper than the thread depth.
 - A small mouth chamfer (about 0.3 mm for M3 up to 1.2 mm for M12) helps the tap start.
-- Find out how SolidCraft represents threads (`list_commands` with a filter such as `thread`). If only the tap-drill hole is modelled, write that in the notes: the model carries the tap drill, not the thread.
+- Find out how SolidCraft represents threads (`find_commands` with a query such as `thread`). If only the tap-drill hole is modelled, write that in the notes: the model carries the tap drill, not the thread.
 - A flat-bottom blind hole has no drill point, no incomplete thread zone and no tap run-out or chip room. It is a good model of the hole, not a finished tapping design.
 
 ## 2. Starting values to confirm per process

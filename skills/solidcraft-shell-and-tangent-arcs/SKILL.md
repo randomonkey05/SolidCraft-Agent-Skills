@@ -5,6 +5,9 @@ description: Use when applying solid.shell (hollowing, underside cavities, open 
 
 # solid.shell in SolidCraft: how it works, how it fails, how to get around it
 
+## SolidCraft 0.53 note
+On 0.53 (solidcore kernel) both failures below were retested and no longer happen: a teardrop outline with tangent points rounded to 5 decimals shelled in 4.4 s, a shell whose wall equals an existing bore's wall finished in 6.8 s, and a filleted box shelled in 1.9 s. Try the native shell first; keep the fallbacks for a shell that really fails.
+
 ## Syntax
 `solid.shell {faces:[[x,y,z]], thickness, direction:"inside"|"outside"|"both", tangent_chain?, body?}`
 - `faces` are points on the faces to REMOVE (open). For an underside cavity pick a point on the bottom face z=0 that lies inside the outline and outside bosses and bores, for example [-38,0,0].
@@ -17,7 +20,7 @@ description: Use when applying solid.shell (hollowing, underside cavities, open 
 - `tangent_chain:true` did not help for this failure.
 
 ## Failure 2: shell hangs SolidCraft (minutes, needs a restart)
-- Seen when the body already has a bore whose wall equals the shell thickness: a bore R25 inside a cylinder R30 with thickness 5 (4.9 as well). The offset of the outer face and of the bore face meet and collapse into degenerate geometry and an endless computation. A 60 s timeout does not mean it stopped: check `running` and do not resend. Nothing can be done until it ends or the app is restarted.
+- Seen when the body already has a bore whose wall equals the shell thickness: a bore R25 inside a cylinder R30 with thickness 5 (4.9 as well). The offset of the outer face and of the bore face meet and collapse into degenerate geometry and an endless computation. A 60 s timeout does not mean it stopped: check `pending` and do not resend. Nothing can be done until it ends or the app is restarted.
 - Prevention: shell BEFORE cutting bores or holes whose wall to another face is <= thickness (plus a small margin). A working order is base, cylinder, ear or joins, shell, bores, small cuts. Save a checkpoint before the shell.
 - A batch that contains a failing shell rolls back everything, so run the shell as a separate call.
 

@@ -16,7 +16,7 @@ An export that succeeded only proves a file was written. Check the final files, 
 | Exists and is fresh | every promised file is in the model's folder and newer than the last design change; no leftovers from an earlier version (new versions get a new name, e.g. `_v2`) |
 | Non-empty | size > 0; STL: triangle count > 0 and a bounding box; DXF: entity count by type and layer names; PDF: page count; STEP: header and entity count |
 | Matches the design | bounding box and volume of the export (re-open the STEP in SolidCraft, or parse the STL/DXF) agree with the last `measure`, in mm |
-| Final look | `screenshot` of the model (iso, plus top or underside when features hide there) and send it to the user |
+| Final look | a picture of the model (`view.isometric` or `view.apply`, then `render.start {}` and `render.export {path, job}`; iso, plus top or underside when features hide there) and send it to the user |
 | Source can regenerate | the saved `.solidcraft` or the parameter list is next to the exports |
 
 Limits to remember:
