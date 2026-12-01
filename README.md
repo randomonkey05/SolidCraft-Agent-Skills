@@ -10,6 +10,7 @@ Contributions are welcome. Found a failure or a workaround? [Open a "New lesson"
 
 | Skill | Loads when the agent | Origin |
 |---|---|---|
+| [`solidcraft-index`](skills/solidcraft-index/SKILL.md) | starts any SolidCraft task: picks the base skill and at most 2 more to load now, and which others to load only when a trigger fires (shell, sweep, holes, crash, ordering). Includes a check script | this repo |
 | [`solidcraft-modeling`](skills/solidcraft-modeling/SKILL.md) | builds a new part (enclosure, bracket, plate, flange, ...) | SolidCraft official |
 | [`solidcraft-editing`](skills/solidcraft-editing/SKILL.md) | changes, fixes or extends an existing design | SolidCraft official |
 | [`solidcraft-checking`](skills/solidcraft-checking/SKILL.md) | verifies a design: parameter ranges, exact STEP comparison, regression tests | SolidCraft official |
@@ -31,7 +32,7 @@ Contributions are welcome. Found a failure or a workaround? [Open a "New lesson"
 | [`solidcraft-delivery-gate`](skills/solidcraft-delivery-gate/SKILL.md) | is about to call a model, export or drawing finished: fresh, non-empty files that match the last measure, verified vs unverified claims | adapted from mechanical-cad-skills (MIT) |
 | [`solidcraft-hole-fastener-rules`](skills/solidcraft-hole-fastener-rules/SKILL.md) | needs screw holes, tapped holes, counterbores, pockets or spur gears: clearance and tap-drill sizes, edge and web minimums by process, gear formulas (reference data) | adapted from solidworks-automation-skill (MIT) |
 
-The four official skills are copied from SolidCraft 0.24.0, with the MCP tool names updated for 0.53 (see [NOTICE](NOTICE)). Three more are adapted from [earthtojake/text-to-cad](https://github.com/earthtojake/text-to-cad) (MIT, see [NOTICE](NOTICE)), and `solidcraft-3d-print-dfm` gained a cross-check against the published limits in the same project. Three more (`solidcraft-requirements-and-sanity`, `solidcraft-delivery-gate`, `solidcraft-hole-fastener-rules`) take ideas from two other MIT projects, rewritten for SolidCraft (see [NOTICE](NOTICE)). The other ten are original to this repository (counting `solidcraft-3d-print-dfm`).
+The four official skills are copied from SolidCraft 0.24.0, with the MCP tool names updated for 0.53 (see [NOTICE](NOTICE)). Three more are adapted from [earthtojake/text-to-cad](https://github.com/earthtojake/text-to-cad) (MIT, see [NOTICE](NOTICE)), and `solidcraft-3d-print-dfm` gained a cross-check against the published limits in the same project. Three more (`solidcraft-requirements-and-sanity`, `solidcraft-delivery-gate`, `solidcraft-hole-fastener-rules`) take ideas from two other MIT projects, rewritten for SolidCraft (see [NOTICE](NOTICE)). The other eleven are original to this repository (counting `solidcraft-3d-print-dfm` and the `solidcraft-index` router).
 
 ## Example: a dog-leg mechanism, before and after
 
