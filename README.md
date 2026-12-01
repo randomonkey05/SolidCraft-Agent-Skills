@@ -55,6 +55,7 @@ These counts are not a score. The skill does not aim for the fewest part types. 
 
 - [CD-ROM player flat-pack enclosure, two versions](examples/cdrom-player-flatpack/README.md): large folded panels and round ear tabs at the screw locations, with 3MF and SolidCraft design files.
 - [6-DOF stepper robot arm from a single prompt](examples/robot-arm-6dof/README.md): a 1 m reach, 0.5 kg arm with printed cycloidal reducers, designed in one session from a vague brief using these skills. Includes the prompt, the build steps, what failed, what is and is not verified, and STEP, 3MF, design and animation files.
+- [Printed NEMA 17 bracket for a 45x45 profile, routed by `solidcraft-index`](examples/nema17-bracket-45/README.md): a small part built to test the router on a real build. Four of the twenty-one skills loaded, both stages matched the computed volume exactly, interface values checked against sources first. Includes the routing, the checks, a rendering lesson for 0.53, and STEP, 3MF and design files.
 - [Two sheet-metal tutorials rebuilt](examples/sheet-metal-tutorials/README.md): a phone stand with cuts made in the flat state, and a block converted to sheet metal, with 3MF, design, DXF and bend-table files.
 
 ## Install
