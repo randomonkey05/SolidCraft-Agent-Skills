@@ -14,6 +14,7 @@ Do NOT load: the other skills, `examples/`, the official skills' `reference.md` 
 - Folder `solidcraft-<topic>/`, kebab-case, the same as the `name` in its frontmatter. Renaming one breaks every installed copy: add a note under "Updating" in the README if it ever happens.
 - `SKILL.md` starts with frontmatter `name` and `description`. The description says WHEN to load it (it becomes the README table and the router's matching text).
 - First heading names the skill and its job. Under it, the status line `Checked on SolidCraft X.Y` (the last release its SolidCraft-specific notes were tested on). Adapted or modified skills add one line saying from where (the details live in NOTICE).
+- A root `reference.md` is read before the first call, and `check_router.py` counts it in the start cost: keep it to what every build needs. Anything read only when a topic comes up goes in `references/`, named in a "read when" table.
 - Optional subfolders: `references/` (read on demand), `scripts/` (standard-library Python, run with `-I`), `assets/` (files the skill hands over). The four official skills keep upstream's names (`reference.md`, `reference/`, `templates/`).
 - No large binaries: models and drawings that illustrate a skill go to `examples/` and the skill links nowhere outside its own folder (installed copies would break).
 

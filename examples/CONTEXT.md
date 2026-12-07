@@ -16,6 +16,7 @@ Do NOT load: the other examples' binaries, the skills themselves (name them inst
 - Files next to the README: `.json` (SolidCraft design), `.3mf`, `.step` where useful; pictures in `images/`, drawings in `drawings/`, versions in `v1/`, `v2/`. Large reference files are gzipped.
 - Rebuilds of someone else's tutorial or product say so in their README, and the source is recorded in NOTICE. No copyrighted drawings, videos or solution files.
 - Every example is listed under "More examples" in the README with one line.
+- Exception: `engineering-drawing-reference/` is a reference model moved out of `solidcraft-engineering-drawing` to keep its zip small, not a worked example. It needs only its README saying what the file is and which skill uses it.
 
 ## Check
 

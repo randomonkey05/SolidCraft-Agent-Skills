@@ -54,7 +54,7 @@ Any trigger can fire on any route; the route column only lists the usual ones.
 | T5 | Vague brief with blocking unknowns (load-bearing, mating parts) | requirements-and-sanity |
 | T6 | A fillet, boolean or build order fails | robust-build-order |
 | T7 | A bracket, bent plate + rib, angled tube or revolve on a custom plane | speed-modeling-lessons (section 6) |
-| T8 | A crash, wrong volume or timeout during a timed build | speed-modeling-lessons (sections 2-4) |
+| T8 | A crash, wrong volume or timeout during a timed build | speed-modeling-lessons (sections 2-4: `references/failures-0.24-0.30.md`) |
 | T9 | Parametric ranges, exact STEP comparison, or a regression test | checking |
 | T10 | It will be ordered/cut (SendCutSend, laser, press brake) | dfm-review |
 | T11 | A drawing or DXF must be handed over | engineering-drawing |
@@ -69,7 +69,7 @@ unverified claims.
 
 When a solidcraft-* skill is added, renamed or removed, update both tables.
 Check: every name in the tables must exist, every solidcraft-* skill must be
-reached by a row or a trigger, and no row may load more than 3 at the start
+reached by a row or a trigger, and no row may load more than 3 at the start, and every `reference/` or `references/` file a skill names must exist and be named by its skill
 (`python scripts/check_router.py` does this; run it from this skill's folder).
 It also warns, without failing, when a route loads more than about 8,000 tokens
 at the start or a skill's `Checked on SolidCraft X.Y` line is missing or older

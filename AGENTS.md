@@ -34,6 +34,6 @@ Do not load the whole `skills/` folder: open only the skill the task names.
 
 - `skills/` keeps its name and depth: install commands, upload zips and copies already installed by users depend on `skills/solidcraft-*`.
 - `scripts/` instead of `_tools/`: CI, README and NOTICE name it.
-- The four official skills keep SolidCraft's own layout (`reference.md`, `reference/`) so they can be diffed against upstream.
+- The four official skills keep SolidCraft's file names (`reference.md`, `reference/`). In `solidcraft-modeling` and `solidcraft-mechanisms` the reference is split into a core and on-demand files, so a diff against upstream compares the concatenation.
 - The README is the GitHub front page, not a catalog for agents: its skills table is generated, the rest points here.
-- Most routes in `solidcraft-index` load more than 8,000 tokens at the start (`check_router.py` warns). Known; the fix is to split `solidcraft-modeling` and `solidcraft-mechanisms` into SKILL + reference.
+- Eight of the 13 routes in `solidcraft-index` still load 8,000-11,500 tokens at the start (`check_router.py` warns). The router's base + 2 skills plus the index already reach about 8,000; going lower means dropping to base + 1 at the start.

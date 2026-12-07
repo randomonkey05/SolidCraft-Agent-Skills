@@ -136,6 +136,30 @@ for rid, r in routes.items():
     if cost > BUDGET:
         warnings.append(f"{rid}: about {cost} tokens loaded at start (guideline {BUDGET})")
 
+# 6. on-demand files: every `reference/x.md` or `references/x.md` a skill names in
+#    backticks must exist (links.py checks only markdown links), and every such file
+#    must be named somewhere in its skill, or no agent will ever read it.
+ref_path = re.compile(r"`(references?/[\w.-]+\.md)`")
+for n in sorted(existing):
+    d = skills_dir / n
+    texts = {f: f.read_text(encoding="utf-8") for f in d.rglob("*.md")}
+    named = set()
+    for f, t in texts.items():
+        for line in t.splitlines():
+            for p in ref_path.findall(line):
+                named.add(p)
+                # a path may belong to another skill named on the same line
+                owners = [d] + [skills_dir / o for o in existing
+                                if o != n and (o in line or o.removeprefix("solidcraft-") in line)]
+                if not any((o / p).exists() for o in owners):
+                    errors.append(f"{n}: {f.relative_to(d)} names `{p}`, which does not exist")
+    for sub in ("reference", "references"):
+        for f in sorted((d / sub).glob("*.md")) if (d / sub).is_dir() else []:
+            rel = f"{sub}/{f.name}"
+            linked = any(f.name in t for g, t in texts.items() if g != f)
+            if rel not in named and not linked:
+                errors.append(f"{n}: {rel} is never named by its skill (orphan)")
+
 readme = skills_dir.parent / "README.md"
 m = re.search(r"\*\*Version (\d+\.\d+)", readme.read_text(encoding="utf-8")) if readme.exists() else None
 current = tuple(map(int, m.group(1).split("."))) if m else None
