@@ -5,6 +5,8 @@ description: Use when a SolidCraft task is described in GUI terms (sketch, const
 
 # SolidCraft: GUI tutorial steps -> MCP commands (validated)
 
+Checked on SolidCraft 0.29.
+
 Public SolidCraft video tutorials teach the GUI. Every recipe below was re-run through the MCP server and checked with `measure` against hand-computed volumes. The tutorials themselves are not reproduced here, only the numbers needed to check a rebuild. Use together with `solidcraft-modeling` (command shapes, plane table, ids). For sweep recipes (twist, scale, vase, cup) and the rules for booleans that hang the app see `solidcraft-sweep-and-boolean-hangs`.
 
 ## GUI -> MCP mapping

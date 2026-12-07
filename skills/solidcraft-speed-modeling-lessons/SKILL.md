@@ -5,6 +5,8 @@ description: Use when modelling a part from a drawing under time pressure in Sol
 
 # SolidCraft speed-modeling lessons
 
+Checked on SolidCraft 0.53 (section 0 retested 2026-12-01).
+
 Collected from about a dozen timed builds of SolidWorks Model Mania speed-modeling drawings (2001-2005 editions) plus a 2024 phase-1 part. The drawings and solution files belong to their authors and are not included. Only the lessons are. Each build was done blind from the drawing first and then redone after watching the author's solution video. Use with `solidcraft-modeling`, `solidcraft-robust-build-order` and `solidcraft-drawing-and-tutorial-reading`.
 
 ## 0. Status on SolidCraft 0.53 (retested 2026-12-01)

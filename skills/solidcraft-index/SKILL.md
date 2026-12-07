@@ -5,6 +5,8 @@ description: Use first on any SolidCraft task (new part, edit, assembly, mechani
 
 # SolidCraft skill router
 
+Checked on SolidCraft 0.53 (router used on the NEMA 17 bracket example).
+
 Read this first, then load only what the route says. Loading every
 solidcraft-* skill wastes context and mixes rules from different regimes.
 
@@ -69,3 +71,6 @@ When a solidcraft-* skill is added, renamed or removed, update both tables.
 Check: every name in the tables must exist, every solidcraft-* skill must be
 reached by a row or a trigger, and no row may load more than 3 at the start
 (`python scripts/check_router.py` does this; run it from this skill's folder).
+It also warns, without failing, when a route loads more than about 8,000 tokens
+at the start or a skill's `Checked on SolidCraft X.Y` line is missing or older
+than the collection's version.

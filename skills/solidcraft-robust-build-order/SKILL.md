@@ -5,6 +5,8 @@ description: Use when modeling any part in SolidCraft (not only timed tests): re
 
 # SolidCraft: robust general modeling workflow
 
+Checked on SolidCraft 0.53 (section 0).
+
 General lessons validated on tapered and pocketed arm parts from timed speed-modeling tests and on a tutorial hook. Apply them to any part, timed or not.
 
 ## 0. SolidCraft 0.53 note
@@ -12,7 +14,7 @@ Since the solidcore kernel (0.40) and the fixes up to 0.53, these rules were ret
 
 ## 1. Build order (fewest failures)
 1. Base body from one profile sketch, extruded symmetric (operation new).
-2. Second profile (other plane) extruded with operation `intersect` on the base body. Do the intersect BEFORE other cuts. Never intersect after a bore is cut: it once returned a silently wrong solid (centre of mass shifted, volume +60%) with no error.
+2. Second profile (other plane) extruded with operation `intersect` on the base body. Doing the intersect before other cuts is still the simplest order. On 0.24-0.30 an intersect after a bore once returned a silently wrong solid (centre of mass shifted, volume +60%) with no error; on 0.53 the same order gave the right volume (section 0), so if you intersect late, check the volume.
 3. Bores and holes as `solid.cylinder` cuts with explicit base, axis and targets (then a circular or linear pattern of the cylinder cut if repeated), or a simple sketch-circle extrude cut.
 4. Pockets and cavities: sketch a polygon, extrude it as a separate "Cutter" body, trim it with `solid.box` or cylinders (targets `[Cutter]`). A cut through the middle splits it into `Cutter` and `Cutter (1)`. Finish with `solid.combine` cut using ALL tool bodies.
 5. Fillets and chamfers: on a simple prismatic body do them right after the base and holes (section 3a). On a complex body (sphere, loft, sweep, draft, cavity) do them last, or before the complex feature is added (section 3b).
@@ -20,8 +22,8 @@ Since the solidcore kernel (0.40) and the fixes up to 0.53, these rules were ret
 Keep the model as few features and as few bodies as you can. Fillets work best on one simple body, and the kernel has less to compute.
 
 ## 2. Boolean rules
-- A tool surface must not be coincident or tangent with a cylindrical face of the target. Offset the tool radius by +1 mm (R+0.3 failed with `boolean Cut: no result`).
-- A tool face coplanar with an existing face (for example a cut that starts exactly on a wall an earlier cut already opened) can hang the app. Start the tool 0.5-1 mm inside empty space and lengthen the distance accordingly.
+- A tool surface must not be coincident or tangent with a cylindrical face of the target. Offset the tool radius by +1 mm (R+0.3 failed with `boolean Cut: no result`). [0.24-0.30; not needed on 0.53, see section 0]
+- A tool face coplanar with an existing face (for example a cut that starts exactly on a wall an earlier cut already opened) can hang the app. Start the tool 0.5-1 mm inside empty space and lengthen the distance accordingly. [0.24-0.30; not needed on 0.53, see section 0] Sheet-metal tools coplanar with a sheet face were not retested: keep the margin there.
 - Risky steps (combine, big fillets) go in their own call, because a failed batch rolls back everything.
 - A `Boolean retry: tool displacement` warning is a yellow flag: verify with `measure`.
 - Booleans touching swept bodies: see `solidcraft-sweep-and-boolean-hangs`.
@@ -36,11 +38,11 @@ A profile extruded, straight edges parallel to the extrusion, only planar neighb
 
 ### 3b. Complex body
 Sphere, loft, sweep, draft, torus crown, thin lip, shell.
-- One `solid.fillet` call per small group of edges (for example 4 picks) with `fit:"reduce"`. Never put several fillets in one batch: a device call times out at about 60 s, fillets on a body with a sphere took 35-100 s, and 6 edges at once ran for more than 20 minutes.
+- One `solid.fillet` call per small group of edges (for example 4 picks) with `fit:"reduce"`. Never put several fillets in one batch: a device call times out at about 60 s, fillets on a body with a sphere took 35-100 s, and 6 edges at once ran for more than 20 minutes. [0.24-0.30; not needed on 0.53, see section 0] On 0.53, 3 fillet features in one batch took 5.4 s and a base R2 no longer needs `fit: reduce`.
 - `file.save` a checkpoint before each fillet group.
 - Prefer filleting the flat part BEFORE joining the sphere, cavity or sweep (1-50 s) instead of after (35-100 s).
 - Read the warnings. `radius is reduced to 0.06 mm` is useless, so undo it. Fillets near narrow ends or knife-edge lips (`blend larger than neighbouring faces`, `both faces must be planar`) can take minutes or block the app. Skip or reduce them and record that in the notes.
-- Fillet the vertical edge first, then the horizontal ones (`blend ending in an earlier round`).
+- Fillet the vertical edge first, then the horizontal ones (`blend ending in an earlier round`). [0.24-0.30; not needed on 0.53, see section 0]
 
 ### 3c. Both regimes
 - Edge picks must lie on the edge, and one pick takes the whole tangent chain.

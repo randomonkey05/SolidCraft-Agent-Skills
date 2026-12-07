@@ -5,6 +5,8 @@ description: Use when a SolidCraft model needs solid.sweep (twist, scale, vases,
 
 # SolidCraft: sweep recipes and boolean hang avoidance
 
+Checked on SolidCraft 0.53 (section 0).
+
 Use with `solidcraft-modeling` and `solidcraft-tutorial-recipes`. Validated on public sweep tutorials (a twisted vase and a hex cup) and consistent with the timed-test lessons in `solidcraft-speed-modeling-lessons` (joins with coincident circular faces hang the app).
 
 ## 0. SolidCraft 0.53 note
