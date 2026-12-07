@@ -5,19 +5,19 @@ description: Use when a SolidCraft model needs solid.sweep (twist, scale, vases,
 
 # SolidCraft: sweep recipes and boolean hang avoidance
 
-Checked on SolidCraft 0.53 (section 0).
+Checked on SolidCraft 0.57 (section 0).
 
 Use with `solidcraft-modeling` and `solidcraft-tutorial-recipes`. Validated on public sweep tutorials (a twisted vase and a hex cup) and consistent with the timed-test lessons in `solidcraft-speed-modeling-lessons` (joins with coincident circular faces hang the app).
 
-## 0. SolidCraft 0.53 note
-On 0.53 the hangs in section 3 did not happen: a twisted, scaled hex-cup sweep took a coplanar 2 mm bottom join (2.3 s), a hole and a box cut through the twisted wall (0.5 s), and the body stayed closed. Keep the checkpoint habit and run the first boolean in its own call; treat the rest of section 3 as history from 0.24-0.30.
+## 0. SolidCraft 0.53 and 0.57 note
+On 0.53 the hangs in section 3 did not happen: a twisted, scaled hex-cup sweep took a coplanar 2 mm bottom join (2.3 s), a hole and a box cut through the twisted wall (0.5 s), and the body stayed closed. Retested on 0.57: the hex-cup sweep took 1.8 s (55 615.7 mm3, 26 faces), the coplanar 2 mm bottom joined in 0.8 s and added exactly the profile area times 2 (2 760.96 mm3), and a dia 8 cross hole and a 20 x 10 box cut through the twisted wall took 1.1 s and 0.5 s, body closed. Keep the checkpoint habit and run the first boolean in its own call; treat the rest of section 3 as history from 0.24-0.30.
 
 ## 1. Sweep recipe (MCP)
 1. Profile sketch on the plane where the profile lives (XY, or XY with an offset when it sits on top of a base).
 2. Path sketch as a SEPARATE sketch on an upright plane `{origin:[0,0,0], x_dir:[1,0,0], y_dir:[0,0,1]}`: `sketch.line [[0,0],[0,H]]`.
 3. `solid.sweep {sketch:"Profile", profiles:[{point:[x,y]}...], path_sketch:"Path", path:["l1"], twist:"90 deg", scale:2.2, operation:"new", body_name:"X"}`. Pick every closed region with a point inside it (for crossing arcs or circles pick all the lens regions and the ring).
 4. Always use `operation:"new"`. A sweep joined to another body is a Boolean and very slow (the tutorial author says the same).
-5. `measure` right after: the bbox height is the path length (plus the base), compare the volume with a numeric estimate. 400-1000+ faces are normal for twisted bodies.
+5. `measure` right after: the bbox height is the path length (plus the base), compare the volume with a numeric estimate. On 0.24-0.30 twisted bodies had 400-1000+ faces; on 0.57 the hex cup below has 26.
 
 ## 2. Verified examples
 - **Hex cup:** hexagon across flats 40 (`sketch.polygon.inscribed radius 23.0940108 sides 6 angle 0`), `sketch.fillet` R4 on the 6 corners, `sketch.offset` 2 inward (2 profiles give a wall ring), path 80 mm, twist 90 deg, end scale 2.2, profile pick [0,19]: 55 612.7 mm3, z 0-80. The transcript said 14 / 18 / 19 but the frames show 40 / 80 / 90. Bottom: `solid.extrude` of the outer profile 2 mm negative as a separate body (2 760.9 mm3).

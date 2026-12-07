@@ -5,7 +5,7 @@ description: Use when designing any SolidCraft model meant for FDM 3D printing (
 
 # FDM design-for-print checklist (SolidCraft -> desktop FDM printer)
 
-Checked on SolidCraft 0.53 (SolidCraft notes only; print values are separate and marked UNVERIFIED where untested).
+Checked on SolidCraft 0.57 (SolidCraft notes only; print values are separate and marked UNVERIFIED where untested).
 
 Written for a 0.4 mm nozzle on a Bambu Lab A1 mini (180 x 180 x 180 mm bed). The rules come from a public DFM guide (Unionfab, 2026) plus lessons from real prints. Items marked (UNVERIFIED) are working values that no real print has confirmed yet. Adjust them to your own printer and tell the maintainers what you measured.
 
@@ -30,7 +30,7 @@ Written for a 0.4 mm nozzle on a Bambu Lab A1 mini (180 x 180 x 180 mm bed). The
 - Bodies that must stay separate must not touch: keep them as separate bodies (no join) and check with `measure` that they do not overlap.
 
 ## SolidCraft build notes
-- Build prisms from side profiles (sketch on the YZ or XZ plane) extruded symmetrically. Before SolidCraft 0.40, cones plus spheres (drafts and spherical faces) could hang the boolean kernel; on 0.53 a drafted cone plus a sphere joined in milliseconds.
+- Build prisms from side profiles (sketch on the YZ or XZ plane) extruded symmetrically. Before SolidCraft 0.40, cones plus spheres (drafts and spherical faces) could hang the boolean kernel; on 0.53 a drafted cone plus a sphere joined in milliseconds, and on 0.57 a cone with a sphere joined on top took 64 ms and an R2 fillet at the sphere/cone edge 0.1 s (volume exactly cone plus hemisphere).
 - Joins need real overlap. If a join reports that it cannot preserve the original faces, draw one combined profile instead of joining.
 - Check polygon vertex order: a self-crossing polygon becomes two profiles.
 - Export one folder per model with the design file, `.3mf`, `.stl`, a preview image and short notes. 3MF exports one object per body. Bambu Studio then asks whether to load it as one object with several parts: answer yes for assemblies.

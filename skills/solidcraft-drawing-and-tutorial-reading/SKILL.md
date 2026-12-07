@@ -5,7 +5,7 @@ description: Use when a SolidCraft model must be built from a drawing, PDF, tuto
 
 # Reading drawings, PDFs, videos and transcripts for SolidCraft
 
-Checked on SolidCraft 0.53.
+Checked on SolidCraft 0.57 (the SolidCraft notes below retested; the reading method is version independent).
 
 Use with `solidcraft-modeling` (commands), `solidcraft-tutorial-recipes` (validated recipes and traps) and `solidcraft-sweep-and-boolean-hangs`.
 
@@ -25,8 +25,8 @@ Use with `solidcraft-modeling` (commands), `solidcraft-tutorial-recipes` (valida
 
 ## 3. Build safely
 - Save a checkpoint before every risky step. The app can hang for more than 60 s and restart, losing the whole design with no crash report.
-- On SolidCraft 0.24-0.30, avoid coincident cylindrical faces (a ring of the same radius as a pre-cut hole) and coplanar booleans (overlap the tool, or make the solid longer and intersect afterwards). On 0.53 both build directly; see `solidcraft-speed-modeling-lessons` section 0.
-- Do every feature in the drawing, fillets included, rather than skipping them to save time. Pick the fillet regime first (see `solidcraft-robust-build-order`), checkpoint first, and on versions before 0.40 do one risky fillet per call (on 0.53 several fillets in one batch finished in seconds).
+- On SolidCraft 0.24-0.30, avoid coincident cylindrical faces (a ring of the same radius as a pre-cut hole) and coplanar booleans (overlap the tool, or make the solid longer and intersect afterwards). On 0.53 and 0.57 both build directly (0.57: a ring cut whose inner circle is the boss wall removed exactly 904.78 mm3); see `solidcraft-speed-modeling-lessons` section 0.
+- Do every feature in the drawing, fillets included, rather than skipping them to save time. Pick the fillet regime first (see `solidcraft-robust-build-order`), checkpoint first, and on versions before 0.40 do one risky fillet per call (on 0.53 and 0.57 several fillets in one batch finished in well under a second each).
 - Use `fit:"reduce"` on a fillet only when the exact radius fails, and record the reduced value.
 - A failed batch rolls everything back. Fix only the failing step and resend.
 - If a call hangs: check `pending` once and tell the user. Do not poll with `sleep` and do not queue more commands. After a restart, reopen the checkpoint and never repeat the same boolean more than once.
