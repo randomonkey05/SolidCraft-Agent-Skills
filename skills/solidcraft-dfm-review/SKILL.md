@@ -5,6 +5,8 @@ description: Use when asked whether a SolidCraft part can be bent, laser-cut, ma
 
 # Design-for-manufacturing review (sheet metal and CNC)
 
+Checked on SolidCraft 0.57 (the sheet-metal commands it names checked against the 0.57 server; shop limits are separate and dated in its references).
+
 Adapted from the `dfm` skill of earthtojake/text-to-cad (MIT, see NOTICE), rewritten for SolidCraft's measuring tools. Injection moulding is not covered here. For FDM printing use `solidcraft-3d-print-dfm`. For building the sheet-metal part itself use `solidcraft-sheet-metal`; this skill is the review that follows it.
 
 This is a guided review, not an automatic feature-recognition engine and not a manufacturing certificate. Report the checks you could not make.

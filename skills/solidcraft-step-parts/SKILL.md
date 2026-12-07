@@ -5,7 +5,7 @@ description: Use when a SolidCraft assembly needs real purchasable parts (screws
 
 # Real hardware in assemblies (step.parts to SolidCraft)
 
-Checked on SolidCraft 0.25.
+Checked on SolidCraft 0.57 (command options and reply fields checked against the 0.57 command docs; a real insert was last run on 0.25.1).
 
 Adapted from the `step-parts` skill of earthtojake/text-to-cad (MIT, see NOTICE). The workflow and the helper script are rewritten for SolidCraft. Everything marked "verified" was run on SolidCraft 0.25.1 in October 2026.
 
@@ -27,6 +27,12 @@ Search the catalog BEFORE modelling a placeholder cylinder for a screw or a bear
 - Rotate with the matrix to point a screw along another axis, and remember where its reference plane is (under the head, not the centre).
 - A Y-up file opens lying down and the app offers "Stand this part up?"; use `up: "y"` in `file.insert_step`, or accept the offer. step.parts files were already Z up.
 - An imported part (or assembly) is one rigid group until `component.unlock`.
+
+## Options added since 0.25 (from the 0.57 command docs, not run here)
+- The reply has `component`, `component_name`, `occurrence` and, for an assembly, `subcomponents` and `rigid_members`. A repeated part in an assembly file comes in as one component with an occurrence per placement.
+- `link` (default true) keeps a link to the STEP file for Update Links; `link: false` keeps an independent copy. A linked STEP's bodies are also stored in the design unless it is saved with `file.save {linked_bodies: false}` (see `solidcraft-checking`).
+- `flatten: true` brings every solid in as a body of one component (no subcomponents or rigid group); `envelope: "box"` adds a hidden bounding box that `inspect.clearance` and `inspect.interference` can check instead of the detailed part (`envelopes: true`), which is much faster for screws and boards.
+- `matrix` translation entries may be length expressions that name parameters: the part then follows the parameter. A scale, shear or mirror matrix is refused before the file is read.
 
 ## Assembly rules (see also `solidcraft-assemblies`)
 - Insert each part type ONCE, then add the other placements as instances of that component. Do not insert the same STEP twelve times.
