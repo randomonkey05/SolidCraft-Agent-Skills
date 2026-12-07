@@ -13,14 +13,11 @@ The quickest way is the **New lesson** issue form (Issues, New issue). It asks f
 
 ## Rules
 
-- Write in English.
-- Keep each skill focused. Put a lesson in the skill whose topic it belongs to, and add a new skill only when none fits.
-- Every skill is a folder `skills/<name>/` with a `SKILL.md` that starts with `name` and `description` frontmatter. The description says WHEN to load the skill.
-- No personal data, machine paths or account details.
-- When you retest a skill on a new SolidCraft release, update its `Checked on SolidCraft X.Y` line, then run `python scripts/readme_table.py` (the README table is generated; do not edit it by hand) and `python skills/solidcraft-index/scripts/check_router.py`.
-- Do not commit zips: `python scripts/build_zips.py` builds them, and a `v*` tag publishes them as a release.
+- Write in English. No personal data, machine paths or account details.
 - Do not add copyrighted drawings, videos, transcripts or solution files. Describe what you learned instead.
-- The four official skills (`solidcraft-modeling`, `solidcraft-editing`, `solidcraft-checking`, `solidcraft-mechanisms`) mirror the SolidCraft project. Fix them upstream first, then update the copy here and the commit in `NOTICE`.
+- The shape of a skill, where a lesson goes and the rules for the four official skills: [skills/CONTEXT.md](skills/CONTEXT.md). A new skill starts as a copy of `_templates/skill/SKILL.md`.
+- The shape of a worked example: [examples/CONTEXT.md](examples/CONTEXT.md).
+- The steps from lesson to release, with the commands to run before you open a pull request: [CONTEXT.md](CONTEXT.md).
 
 ## Pull requests
 
