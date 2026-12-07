@@ -22,12 +22,16 @@ Do NOT load: the other skills, `examples/`, the official skills' `reference.md` 
 
 The command and parameters, the symptom (exact error text, hang, crash or wrong volume), the workaround, the SolidCraft version, and a number to check against (volume, bounding box, face count). Mark it `(UNVERIFIED)` if not confirmed. Version-scoped rules say their range ("0.24 to 0.30").
 
+## Writing style
+
+Skills are read by agents that pay per token. Write terse: answer first, one idea per sentence (20 words max), imperative for instructions, articles optional. Keep every payload verbatim: commands, parameters, code, paths, numbers with units, quoted errors, negations. Detail read only when a topic comes up goes to `references/` behind a "read when" line. After shortening, `python scripts/payload_diff.py OLD.md NEW.md` (old file against new file plus its references) must report nothing missing, or every miss must have a home elsewhere that the new text names.
+
 ## Rules
 
 - English. No personal data, machine paths or account details.
 - One home per fact: a rule lives in one skill and others name that skill instead of repeating it.
 - Keep a skill focused; when its `SKILL.md` passes about 12 KB, move detail into `references/` and point to it.
-- The four official skills (`solidcraft-modeling`, `solidcraft-editing`, `solidcraft-checking`, `solidcraft-mechanisms`) mirror SolidCraft: fix upstream first, then the copy here and the commit in NOTICE.
+- The four official skills (`solidcraft-modeling`, `solidcraft-editing`, `solidcraft-checking`, `solidcraft-mechanisms`) are shortened copies of SolidCraft's: report a wrong fact upstream first, then fix the copy here and record the upstream commit in NOTICE.
 - Adding, renaming or removing a skill means updating both tables in `solidcraft-index/SKILL.md` and the origin map in `scripts/readme_table.py`.
 
 ## Check

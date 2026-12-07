@@ -1,6 +1,6 @@
 # Worked example for solidcraft-modeling
 
-Part of the `solidcraft-modeling` reference, split out of `reference.md` to be read on demand. It runs in SolidCraft's CI (`skill_reference_example_builds_as_documented`).
+Part of the `solidcraft-modeling` reference, split out of `reference.md` to be read on demand. It runs in SolidCraft's CI (`skill_reference_example_builds_as_documented` in `crates/mcp/src/tests.rs`).
 
 ## Worked example: parametric plate with 4 counterbored holes (1 batch)
 
