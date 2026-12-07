@@ -5,6 +5,8 @@ description: Use when modelling flat-pack sheet-metal enclosures in SolidCraft (
 
 # SolidCraft flat-pack sheet metal (extends solidcraft-sheet-metal)
 
+Checked on SolidCraft 0.57 (commands checked against the 0.57 server and `sheet.perforate cut:"model"` retested; the CD-ROM build and the hole budget are from 0.24-0.30).
+
 Load `solidcraft-sheet-metal` first for the base commands. This skill adds the flat-pack method learned on a CD-ROM player enclosure (the das_POD CD-ROM Player 01, second version of the model). Send several screenshots from different views, keep one folder per model and name changes `_v2`.
 
 Background material is in `references/`:
@@ -34,7 +36,7 @@ Constants used: t 1.5, R 1, K 0.4, BA 2.5133, outer setback 2.5, outer mould cor
 - Do NOT rely on slits alone: add tabs and slots that lock at the final angle.
 
 ## 4. Perforation and vents
-- Cut real holes. `sheet.perforate` does not cut the B-rep. Budget: about 700 holes in one sheet (flat plus folded cuts). Beyond that you get `flat geometry exceeds the bounded processing budget` or `planar boolean sampled geometry exceeds its budget`. Chunk the cuts into <= about 480 holes per extrude. The last 224 failed after 476 plus 224. Accept a partial pattern and state it, or use a larger pitch.
+- Cut real holes: on 0.24-0.30 `sheet.perforate` did not cut the B-rep; on 0.57 `sheet.perforate {..., cut:"model"}` does (flat panels clear of bends only; not yet tried at flat-pack hole counts). Budget on 0.24-0.30: about 700 holes in one sheet (flat plus folded cuts). Beyond that you get `flat geometry exceeds the bounded processing budget` or `planar boolean sampled geometry exceeds its budget`. Chunk the cuts into <= about 480 holes per extrude. The last 224 failed after 476 plus 224. Accept a partial pattern and state it, or use a larger pitch.
 - Use one sketch with all circles or slots and one extrude per chunk. Start the cut planes 1 mm outside the sheet.
 
 ## 5. Assembly and checks

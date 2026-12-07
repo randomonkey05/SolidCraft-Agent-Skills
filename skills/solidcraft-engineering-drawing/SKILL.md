@@ -5,13 +5,20 @@ description: Use when asked for an engineering drawing, a dimensioned sheet, a s
 
 # Engineering drawings from SolidCraft
 
-Checked on SolidCraft 0.25.
+Checked on SolidCraft 0.57 (native drawing commands tested on a sheet-metal part; the DXF-view route last tested on 0.25).
 
-The content checklist is adapted from the `engineering-drawing` skill of earthtojake/text-to-cad (MIT, see NOTICE). That skill generates a PDF through its own `cadgen` engine, which SolidCraft does not have, so this skill covers what a drawing must contain and what SolidCraft can supply. SolidCraft 0.25.1 does not lay out a dimensioned ISO sheet by itself, so the sheet comes from `assets/sheet-template-a2.dxf`.
+The content checklist is adapted from the `engineering-drawing` skill of earthtojake/text-to-cad (MIT, see NOTICE). This skill covers what a drawing must contain and how to get it out of SolidCraft. SolidCraft 0.25 had no sheet layout, so the sheet came from `assets/sheet-template-a2.dxf`; SolidCraft 0.57 makes drawings itself (`drawing.*` commands: ISO sheets, title block, views, dimensions, notes, a checker and PDF/DXF export). Use the native drawing by default, and the DXF template when the user wants the SolidWorks-classic house sheet or will finish the sheet in a drafting program.
 
 A drawing is a document derived from the part. Every number on it should come from the model (measured), not retyped, so that changing the model changes the drawing.
 
-## What SolidCraft can supply
+## Native drawings (tested on 0.57)
+1. `drawing.template.list` gives the built-in ISO A4-A0 templates, part and assembly (default `iso-a3-part`). `drawing.create {name, template?, projection: "first"|"third"}` makes the drawing; its reply is about 25 KB (the whole title block), so do not put it in a big batch. The first sheet is named `Sheet 1` (with a space); later commands take that name or the sheet id.
+2. Views: `drawing.view.standard {sheet, iso: true}` places the main, top and side views plus an isometric at a fitted preset scale (1:2 for a 200 x 117 mm bracket on A3) and returns their ids. One view at a time: `drawing.view.base`, `drawing.view.projected {parent, side}`, `drawing.view.section {parent, line}`, `drawing.view.detail {parent, boundary}`, `drawing.view.auxiliary`. Sheet metal: `drawing.view.flat {sheet, body, position_mm}` adds the flat pattern view.
+3. Dimensions come from the model and follow it: `drawing.dimension.add {view, kind}` with `kind` `{overall: {body, direction}}`, `{linear: {a, b}}`, `{radial: {edge}}`, `{cylinder: {face}}`, `{angle: {a, b}}`, `chain`, `baseline`, `ordinate`, and `tolerance` (`{plus, minus}`, `{fit: "H7"}`). An overall width on the bracket read 200.00, `status: ok`, `exact: true`. Holes: `drawing.hole_callout {feature}`, press-in hardware: `drawing.hardware_callout.add`, centre marks: `drawing.center_mark.add`, notes: `drawing.note.add` (a field such as `{field:{source:"component",key:"thickness"}}` reads the model live), balloons: `drawing.balloon.add` (the part must be a component). A generated parts list (`drawing.parts_list`) is still planned on 0.57: build the table by hand.
+4. Check: `drawing.check {sheet}` lists findings (`empty_field` for title block cells with no value: title, number, material, mass, finish, owner; `overlapping_views` with the view ids) and a per-feature `coverage` (`covered`, `not_covered`, `unknown`). Fix every finding or say why it stays. Fill title block fields from the model (component name, material) and the drawing's own fields rather than typing them.
+5. Export: `drawing.export {sheet, format: "pdf"|"dxf"|"svg"|"png", path}` (DXF layers VISIBLE, THIN, HIDDEN, DASHED, TEXT, FILL). `drawing.save_file {path}` keeps the drawing as its own `.scdwg` beside the design. `drawing.template.save {path}` saves a `.scdwgt` template, so a house sheet can be made once and reused.
+
+## DXF route (house template or an outside drafting program)
 - **View linework (verified).** `view.apply {view: "top"}` returns the camera. Pass that exact camera object to `file.export_view_dxf {camera, hidden: "dashed", path}`: `camera` is required, and a shortened or hand-made camera was rejected as "invalid camera". The result is an orthographic DXF in mm (`$INSUNITS` 4) with layers `VISIBLE` (LINE) and `HIDDEN` (LWPOLYLINE, dashed); sketch curves go on `SKETCH`. Export one file per standard view (front, top, right, plus iso if useful).
 - Curves are tessellated into short segments (a top view of a bolt and a bearing gave about 1,500 visible lines). Raise `tolerance` (0.01 to 0.1 mm) if the file is too heavy for the drafting tool. The segments are not dimensionable arcs, so dimensions must be added from measured values, not from the exported curves.
 - **Flat pattern** for sheet metal: `sheet.export_dxf` (layers OUTLINE, CUT, BEND_UP, BEND_DOWN, BEND_NOTES) and `sheet.export_bend_table` (CSV). Send these as the manufacturing drawing for laser-cut and bent parts.
@@ -29,20 +36,10 @@ A drawing is a document derived from the part. Every number on it should come fr
 
 ## SolidWorks-classic sheet (house format)
 The user's preferred drawing format is the classic SolidWorks A2 sheet. A ready template and a worked example are included:
-- `assets/sheet-template-a2.dxf`: empty A2 sheet (mm, `$INSUNITS` 4); other sizes (A4 portrait, A3, A1) come from the script. A2: outer frame 15..589 x 5..415, inner frame 20..584 x 10..410 (outer 5 mm from the sheet edge, inner 5 mm further, same on every size), zone ticks every 50 mm (columns 12..1 right to left, rows A..H bottom to top), title block 180 wide, 404..584 x 10..65.2 with DRAWN / CHK'D / APPV'D / MFG / Q.A, NAME / SIGNATURE / DATE, FINISH, MATERIAL, WEIGHT, TITLE, DWG NO., REVISION, SCALE, SHEET n OF m, size "A2", the "unless otherwise specified" block (dimensions in millimetres, surface finish, linear and angular tolerance) and "DEBURR AND BREAK SHARP EDGES". Regenerate with a size, title and scale: `python scripts/make_sheet_template.py out.dxf --size A2 --title NAME --scale 1:10 [--material ...]` (needs `ezdxf`). The educational watermark of the source file is deliberately not copied.
+- `assets/sheet-template-a2.dxf`: empty A2 sheet (mm, `$INSUNITS` 4); other sizes (A4 portrait, A3, A1) come from the script. A2: outer frame 15..589 x 5..415, inner frame 20..584 x 10..410 (outer 5 mm from the sheet edge, inner 5 mm further, same on every size), zone ticks every 50 mm (columns 12..1 right to left, rows A..H bottom to top), title block 180 wide, 404..584 x 10..65.2 (the classic SolidWorks cells, the "unless otherwise specified" block and "DEBURR AND BREAK SHARP EDGES"). Regenerate with a size, title and scale: `python scripts/make_sheet_template.py out.dxf --size A2 --title NAME --scale 1:10 [--material ...]` (needs `ezdxf`). The educational watermark of the source file is deliberately not copied.
 - `references/playseat-wood.DXF`: the SolidWorks 2026 export that the template was taken from. Use it to see how a full sheet is laid out. It is a reference for the format, not a part to reuse. The model it shows (`playseat-wood.STEP.gz`, 12.8 MB, gunzip first) is kept out of the skill to keep the upload small: it is in the repository at `examples/engineering-drawing-reference/`. The counts below were taken from it, so you do not need it to apply the placeholder rule.
 
-General assets inside the DXF (reusable as they are):
-| Asset | Detail |
-|---|---|
-| Dimension arrow | block `_Closed`: closed triangle drawn with lines, 1 unit long, half-width 0.17, tip at the origin; `dimasz` 3.556 scales it |
-| Leader end dot | block `_Dot`: tiny closed polyline plus a 0.5 stub, `dimasz` 0.762; used where a balloon leader ends on a face |
-| Dimension style | text style `SLDTEXTSTYLE0` (font TXT), text height 3.5, gap 0.875, 2 decimals, text above the line (`dimtad` 1), horizontal text, extension offset 0 / extension 0, arrows `_Closed`, `dimlfac` = scale denominator (10 for 1:10) so the number shown is the model value |
-| Leader styles | `SLDDIMSTYLE1` (default arrow, no text gap) for balloon leaders, `SLDDIMSTYLE2` (`_Dot`) for leaders that end inside the part |
-| Balloon / note | `SW_NOTE_0_n` blocks: MTEXT height 1.5 (title block) or a circled item number (balloons) |
-| View arrow | `SW_PROJECTIONARROW_0` (section/view arrows with a letter, 3.5 high) and `SW_SYMBOL_VIEW_CTRWISE` (circular direction symbol) |
-| Dimension blocks | each DIMENSION points to a block `_D_n` made of the two extension lines, the dimension line cut into two segments around the text, and the text |
-| Linetypes | HIDDEN (dashed), CENTER, PHANTOM, DOT2; layer `FORMAT` (frame and title block) and `0` for everything else |
+The dimension arrows, leader dots, dimension and leader styles, balloon, view-arrow and dimension blocks and linetypes inside that DXF are listed in `references/solidworks-sheet-assets.md`: read it when you draw dimensions into the DXF template by hand.
 
 ## Sheet and view layout rules (not fixed)
 The reference sheet is one example, not a layout to copy. Decide the layout for each model:
@@ -58,7 +55,7 @@ The reference sheet is one example, not a layout to copy. Decide the layout for 
 ## Placeholder bodies: omit from drawings until told otherwise
 Some bodies in an imported or assembled model are placeholders, not parts to manufacture: bodies that stand in for the user, equipment or bought items and give size and ergonomics (seat occupant, monitor, steering wheel, pedals, shifter, mounting plates of bought equipment, anything imported from a mesh/IGES with an anonymous name). Rule: **leave placeholder bodies out of drawings, views, balloons, parts list and bill of materials, unless the user asks for them.** Show only the fabricated parts (for example the wood panels). If a placeholder is needed to understand the layout, ask first or show it as a phantom-line (CENTER/PHANTOM) outline.
 How to tell them apart: fabricated panels are plain boxes (6 faces, constant thickness) or simple profiles with few faces; placeholders have hundreds of faces, organic or tiny shapes, or sit far from the structure. STEP names do not help (the reference file names every body "playseat 999.igs<1>"), so decide from geometry and confirm with the user the first time.
-In the reference model `playseat-wood.STEP` (22 solids) the plain wood parts are the boxes (for example 1220 x 610 x 10 base, 1500 x 35 x 70 rails, 540 x 20 x 35 cross pieces). Candidate placeholders by geometry (not yet confirmed by the user): the 404-face body of about 54,000 cm3 (occupant/seat form), the two 65-face bodies of about 66 x 155 x 101 mm (pedals), the 57-face body of 16 cm3, the 43-face body 713 mm wide (monitor/wheel), and the small plates and post (3 mm thick 240 x 240, 120 x 120, 40 x 40 x 454). Ask the user to confirm this list when a drawing of this model is requested.
+The candidate placeholders of the reference model `playseat-wood.STEP` are listed in `references/solidworks-sheet-assets.md`; confirm them with the user the first time.
 
 ## Read-back checklist (before handing over)
 - No dimension text sits on a view line; no leader crosses the part.
@@ -69,7 +66,7 @@ In the reference model `playseat-wood.STEP` (22 solids) the plain wood parts are
 - Revision and date match the saved design name (`name_v2`).
 
 ## Producing the document
-The agent can build the dimension schedule and notes (Markdown, a table in a document or spreadsheet) and hand over the DXF views. If the user wants a finished PDF sheet, say that SolidCraft has no sheet layout, and offer: (a) the DXF views plus a dimension table, to be laid out in a drafting program, or (b) a PDF built from the views and the measured table. Say which one you made.
+Default: a native SolidCraft drawing exported as PDF (and DXF if the shop wants it), after `drawing.check` is clean. If the user wants the SolidWorks-classic sheet exactly, either save it once as a native template (`drawing.template.save`) built from the layout above, or hand over the DXF views placed in `assets/sheet-template-a2.dxf` plus a dimension table. Say which one you made.
 
 ## Source
 Upstream skill: https://github.com/earthtojake/text-to-cad/tree/main/skills/engineering-drawing

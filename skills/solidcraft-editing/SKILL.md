@@ -1,13 +1,13 @@
 ---
 name: solidcraft-editing
-description: "Use when changing, fixing or extending an existing SolidCraft design through its MCP server - a .solidcraft file or the design open in the app. Typical requests: resize it, move a cut, change a hole or standoff, add a fillet or chamfer, make a fixed value parametric, or a feature shows an error after a change or after the app crashed."
+description: "Use when changing, fixing or extending an existing SolidCraft design through its MCP server - a .sc file (or an older .solidcraft one) or the design open in the app. Typical requests: resize it, move a cut, change a hole or standoff, add a fillet or chamfer, make a fixed value parametric, or a feature shows an error after a change or after the app crashed."
 ---
 
 # SolidCraft editing
 
-Checked on SolidCraft 0.29 (behaviour notes; MCP tool names updated for 0.53).
+Checked on SolidCraft 0.57 (synced with the official 0.57.0 skill; notes marked "0.29.0" were not retested).
 
-> Modified copy: based on the SolidCraft 0.24.0 skill, with notes added by SolidCraft-Agent-Skills and the MCP tool names updated for SolidCraft 0.53 (see the tool table in `solidcraft-modeling/reference.md`).
+> Modified copy: based on the SolidCraft 0.57.0 skill (first copied from 0.24.0), with notes added by SolidCraft-Agent-Skills and the MCP tool names updated for SolidCraft 0.53-0.57 (see the tool table in `solidcraft-modeling/reference.md`).
 
 ## Overview
 Edit an existing design through its parameters instead of rebuilding it. Every sketch dimension and feature input is already a parameter (`d1`, `d2`, ...), so most edits are a `parameters.change` each, sent together in one batch. Map the design with a few compact calls rather than walking the timeline one feature at a time. For command shapes and traps, in SolidCraft's own chat or any MCP client, call `skill_reference {"skill":"solidcraft-modeling"}`. Elsewhere, use `reference.md` from the `solidcraft-modeling` skill.
@@ -30,9 +30,10 @@ Inspect one feature of each kind, not every copy.
 ## Change
 - **A number:** `parameters.change {"name":"d9","expression":"..."}`.
   - **To make a fixed value parametric:** add a user parameter first (`parameters.add standoff_d`), then set each input to an expression of it (`standoff_d/2`).
-  - **Several changes:** one `batch`. (Release 0.28 says several parameter changes can be applied together as one rebuild and one undo step: only from the video, not tested here. `batch` with `coalesce_parameters` is the documented way.)
+  - **Several changes:** one `batch`; add `coalesce_parameters: true` to rebuild once for a run of consecutive parameter edits (one undo step).
 - **A user parameter:** `parameters.change` (or `parameters.add` for a new one). Every expression that uses it follows.
-- **Structure:** `timeline.edit {"feature":..., "set":{...}}`, with the field shapes `timeline.inspect` shows.
+- **Structure:** `timeline.edit {"feature":..., "set":{...}}`, with the field shapes `timeline.inspect` shows (`params` instead of `set` is refused: "`set` must be an object of fields", 0.57).
+  After `timeline.edit`, `timeline.suppress`, or `sketch.finish`, check the reply for `failing`. Each entry names a feature that previously built and gives its rebuild error.
 - **A new feature** goes at the end of the timeline. To place it earlier:
   1. `timeline.roll_to {"position":N}`. A position is safer than a name, since a sketch and a feature can share one.
   2. Add the feature.
@@ -40,8 +41,8 @@ Inspect one feature of each kind, not every copy.
 
   Everything after the insert recomputes, and a feature that worked can now fail. Seen: a corner fillet after an inserted chamfer.
   - Seen on 0.29.0: a cut failed with "boolean Cut: the operation failed: no result" once a joined plate was inserted before it, because a vertex of the plate and the edge where a chamfer begins fell exactly on the cut tool's wall and top face. Distances up to 19.9 mm worked, 20 mm or more failed. Moving the cut sketch 0.002 mm (`sketch.move {entities,translate:[0,-0.002]}`) made it pass, with a volume change far below tolerance. Tell the user about such a nudge.
-- **Adding a fillet to an edited design:** the pick snaps to the nearest edge and fails with "no edge at [x,y,z]: nearest edge is N mm away" when an earlier fillet moved the edge (tested on 0.29.0: after three corner fillets the edge midpoint [300,20,40] had moved to [305,20,40]). Re-pick from `body_topology` (edge `mid`) after every fillet or chamfer. Several edges meeting at one vertex can go in one call or one by one; the result is the same.
-- **Risky or multi-step edits:** take `edit.checkpoint` in its own call first. `edit.restore_checkpoint {checkpoint}` goes back exactly. A `batch` rolls itself back; separate `call_command` calls do not.
+- **Adding a fillet to an edited design:** an earlier fillet moves the edges next to it, so an old pick lands on the wrong edge. On 0.57 an old midpoint snapped to the new fillet's tangent edge and was refused: "the edge at (295.000, 220.000, 40.000) is smooth: its faces meet tangentially, so there is nothing to round" (300 x 40 x 40 bar, R5 on the end edge, then the same pick again). On 0.29.0 the same mistake gave "no edge at [x,y,z]: nearest edge is N mm away". Re-pick from `body_topology` (edge `mid`) after every fillet or chamfer. Several edges meeting at one vertex can go in one call or one by one; the result is the same.
+- **Risky or multi-step edits:** take `edit.checkpoint` in its own call first. `edit.restore_checkpoint {checkpoint}` goes back exactly. Restoring uses the checkpoint up (and any later ones): take a new one to go back again. Only the last 16 are kept. A `batch` rolls itself back; separate `call_command` calls do not.
 - **Deleting:** `timeline.dependents {feature}` first. It lists what is deleted with it and what would fail.
 - **Ambiguous wording:** "2 mm higher" on a value written as `wall + 6` can be relative (`wall + 8`) or absolute.
   - Keep the design's intent, which is the relative reading.
@@ -64,7 +65,7 @@ Sketches drawn with `sketch.line` or `sketch.rectangle` come out at dof 4 to 16 
 1. **Predict, then measure once.** Send the independent changes in one batch, predict the total volume change, then run `measure` once.
    - A move does not change the volume. To confirm a moved sketch, read its points' world coordinates with `sketch.inspect`. You can also predict the COM shift, `Δcom = V_moved · Δz / V_body`, but only when nothing else in that batch changes the volume.
    - If it matches to about 0.01%, you are done.
-   - If not, restore the checkpoint, then apply the changes one at a time, measuring after each.
+   - If not, restore the checkpoint, take a new one, then apply the changes one at a time, measuring after each.
    - A cut or chamfer that leaves the volume unchanged has missed.
 2. **Timeline health:** run `inspect_design {"measure":false,"sketches":false}`. Every `error` and `warning` must be null. If something broke, restore or `edit.undo` before you try anything else.
 3. **Interior features:** take one top-view picture: `view.top`, then `render.start {}` and `render.export {path, job}`. When the server is bridged, `view.top` also turns the user's camera. The iso view hides standoffs behind the walls.
@@ -80,7 +81,7 @@ Sketches drawn with `sketch.line` or `sketch.rectangle` come out at dof 4 to 16 
 ## Save
 `file.save_as {"path":"...-v2.sc"}` writes a copy. `file.save {}` overwrites the opened file; do that only when the user asked for it.
 
-**File format and older versions.** SolidCraft 0.29.0 saves `solidcraft/46` (seen in a saved design on 0.29.0). The release videos say 0.28 and earlier cannot open it, and that each release from 0.25 changed the native format (41 in 0.25, 43 in 0.26, 44 in 0.27: only from the videos). Keep the original and save the upgraded design as a new name such as `-v2`; a STEP export keeps solids but not sketches or feature history.
+**File format and older versions.** Designs are saved as `.sc` (a ZIP container; `format: "json"` writes plain JSON); `.solidcraft` files from earlier releases still open. The native format changes between releases (0.29.0 saved `solidcraft/46`, which 0.28 and earlier cannot open), so a design saved by a newer release may not open in an older one. Keep the original and save the upgraded design as a new name such as `-v2`; a STEP export keeps solids but not sketches or feature history.
 
 ## Red flags
 
@@ -91,7 +92,7 @@ Sketches drawn with `sketch.line` or `sketch.rectangle` come out at dof 4 to 16 
 | "The insert worked, done" | Check the errors of every later feature. |
 | "Edge points with expressions, so the chamfer follows the size" | They are rejected, and stored picks already follow size changes. |
 | "Pick all 8 rim edges" | One pick on a tangent chain fillets or chamfers the whole chain. |
-| "Reuse the old edge point for the next fillet" | After a fillet the edge moved ("no edge at ...: nearest edge is 5 mm away"). Take the new midpoint from `body_topology`. |
+| "Reuse the old edge point for the next fillet" | After a fillet the edge moved (0.57: "the edge at ... is smooth"; 0.29: "nearest edge is 5 mm away"). Take the new midpoint from `body_topology`. |
 | "Delete the sketch lines and draw them again so they constrain cleanly" | Later features reference the curve ids. Constrain the existing lines; a redraw gives "projected reference lost" warnings and a wrong volume. |
 | "open the file again to discard my changes" | A changed design that is already open is not reloaded. Copy the file to a new name and open that. |
 | "The cut fails, so the model is wrong" | A cut whose tool face, wall or vertex coincides with a vertex or edge of the body can fail ("no result"). Change the distance by 0.1 to see, then nudge the sketch 0.002 mm. |

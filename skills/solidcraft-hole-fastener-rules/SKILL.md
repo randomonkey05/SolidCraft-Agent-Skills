@@ -5,6 +5,10 @@ description: Use when a SolidCraft part needs screw holes, tapped holes, counter
 
 # Holes, fasteners, pockets and spur gears: reference values
 
+Checked on SolidCraft 0.57 (reference data only: nothing in it depends on the SolidCraft version).
+
+SolidCraft 0.57's `solid.hole` sizes holes itself: `clearance:"M6"` with `fit: close|normal|loose` (ISO 273), `thread:"M6"` for a tapped hole with the standard's tap drill (ISO 2306 for metric) and `head:"ISO 4762"` for the counterbore (see `solidcraft-modeling/reference.md`). Use those and check the result against the tables below.
+
 This skill holds data, not a procedure. The checks that use it live in `solidcraft-requirements-and-sanity` (before building) and `solidcraft-delivery-gate` (before delivering).
 
 (Idea source: wzyn20051216/solidworks-automation-skill, MIT. Process values there are initial suggestions for CNC, sheet metal and plastic parts; restated here, not copied. Confirm against the real process, supplier and load.)

@@ -5,11 +5,13 @@ description: Use when modelling a part from a drawing under time pressure in Sol
 
 # SolidCraft speed-modeling lessons
 
-Checked on SolidCraft 0.53 (section 0 retested 2026-12-01).
+Checked on SolidCraft 0.57 (section 0 retested on 0.53 on 2026-12-01 and spot-checked on 0.57 on 2026-12-07).
 
 Collected from about a dozen timed builds of SolidWorks Model Mania speed-modeling drawings (2001-2005 editions) plus a 2024 phase-1 part. The drawings and solution files belong to their authors and are not included. Only the lessons are. Each build was done blind from the drawing first and then redone after watching the author's solution video. Use with `solidcraft-modeling`, `solidcraft-robust-build-order` and `solidcraft-drawing-and-tutorial-reading`.
 
-## 0. Status on SolidCraft 0.53 (retested 2026-12-01)
+## 0. Status on SolidCraft 0.53 (retested 2026-12-01) and 0.57 (spot-checked 2026-12-07)
+**0.57 spot checks** (micro-tests, each volume against an analytic value): native `solid.draft` beside a loft now WORKS (two side faces of a box joined to a square-to-circle loft, 0.15 s; a dia 10 boss on the loft's top drafted 3 deg in 3 s to exactly the frustum volume, 705.95 mm3), so the first "still needed" item below is no longer needed in these cases. Also confirmed on 0.57: the twisted hex-cup sweep with a coplanar bottom join and cuts through its wall, a filleted box shelled, a shell beside a bore, a ring cut whose inner circle is the boss wall (exact), cone plus sphere joined and filleted at their edge, and R2/R3 fillets on both circular edges of a full 360 deg revolve (exact Pappus value, 15 529.73 mm3). Not retested on 0.57: knife-edge fillets, the old-design rebuild, Model Mania 2024 phase 1 as a whole.
+
 SolidCraft 0.40 moved to a new geometry kernel (solidcore) and 0.41-0.53 fixed many fillet, shell, boolean and draft cases. Most failures in sections 2-4 were recorded on 0.24-0.30. Each was retested on 0.53 WITHOUT its workaround (Model Mania 2024 phase 1 rebuilt with every R2 fillet, plus isolated micro-tests). Result per item:
 
 No longer needed (built first time, no hang, volume checked against an analytic value):
@@ -28,7 +30,7 @@ No longer needed (built first time, no hang, volume checked against an analytic 
 - Reopening a design with filleted cavities: 28 s instead of 3-4 minutes.
 
 Still needed:
-- Native `solid.draft` on a face beside a loft still fails (now `offset is refused ... no certified bound`). Put the draft in the feature instead: extrude with `taper` (`-3 deg` narrows away from the sketch, `+3 deg` widens), also as a join next to the loft.
+- (0.53; works on 0.57 in the cases above) Native `solid.draft` on a face beside a loft failed (`offset is refused ... no certified bound`). Put the draft in the feature instead: extrude with `taper` (`-3 deg` narrows away from the sketch, `+3 deg` widens), also as a join next to the loft.
 - Fillets on a real knife edge or on edges that run tangent into a neighbour (2005 cavity: column/wall and wall/skirt edges) are refused at once with the largest radius that fits (0.02-0.04 mm). `fit: reduce` now finishes (22 s) instead of hanging, but the radius is useless: skip and record.
 - An old design can rebuild differently on the new kernel. A fillet saved on 0.2x (`FilletBossBottom`) failed with `not a closed solid` until `timeline.edit {set: {tangent_chain: false}}`.
 Not retested: sheet-metal tools coplanar with a sheet face, very large sweeps (hundreds of faces) with revolve cuts.

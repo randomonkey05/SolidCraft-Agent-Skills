@@ -5,6 +5,8 @@ description: Use when a SolidCraft part or assembly must be designed from a vagu
 
 # Clarify first, then build, then check plausibility
 
+Checked on SolidCraft 0.57 (the commands it names checked against the 0.57 server; the method is version independent).
+
 A part can build cleanly and still be wrong because units, interfaces or loads were guessed. Building on too little information costs a rebuild; one round of good questions costs seconds. Get the facts first, check plausibility at the end, and label every claim.
 
 (Idea source: the process gates of capwitf/mechanical-cad-skills, MIT. Rewritten for SolidCraft; no text copied.)
@@ -21,7 +23,7 @@ Read the message, attached files and any drawing first. Fill what you can; never
 | Process and material: printed, machined, sheet metal, laser cut, purchased stock | when it changes the geometry (wall, bend radius, tolerances) |
 | Interfaces to real parts: mounting holes, shafts, bearings, fasteners, mating part sizes | when the part must fit something that exists |
 | Loads | only when the part is structural; otherwise record `unknown` |
-| Deliverables: .solidcraft, .step, .3mf/.stl, .dxf, screenshot | when it changes how the model is built or exported |
+| Deliverables: .sc design, .step, .3mf/.stl, .dxf, screenshot | when it changes how the model is built or exported |
 | Units | assume mm unless stated |
 | Acceptance: the `measure` values or checks that prove it is done | derive it yourself from the answers |
 

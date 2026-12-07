@@ -5,12 +5,12 @@ description: Use when modeling any part in SolidCraft (not only timed tests): re
 
 # SolidCraft: robust general modeling workflow
 
-Checked on SolidCraft 0.53 (section 0).
+Checked on SolidCraft 0.57 (section 0).
 
 General lessons validated on tapered and pocketed arm parts from timed speed-modeling tests and on a tutorial hook. Apply them to any part, timed or not.
 
-## 0. SolidCraft 0.53 note
-Since the solidcore kernel (0.40) and the fixes up to 0.53, these rules were retested and are NO LONGER needed: lengthening parts to avoid coplanar faces, R+1 offsets for coincident cylinders, one fillet per call, concave-before-convex or vertical-before-horizontal ordering, `fit: reduce` for small R2 rounds, avoiding shells on filleted bodies or next to bores, avoiding sphere and draft joins, and the half body + mirror for fillets across a revolve seam. The intersect after a bore also gave the right volume. Build the drawing directly, keep checkpoints and analytic volume checks, and use the rules below only when a step really fails. The full list, with what still fails, is in `solidcraft-speed-modeling-lessons` section 0.
+## 0. SolidCraft 0.53 and 0.57 note
+Since the solidcore kernel (0.40) and the fixes up to 0.53 (spot-checked again on 0.57, where native drafts beside a loft also work), these rules were retested and are NO LONGER needed: lengthening parts to avoid coplanar faces, R+1 offsets for coincident cylinders, one fillet per call, concave-before-convex or vertical-before-horizontal ordering, `fit: reduce` for small R2 rounds, avoiding shells on filleted bodies or next to bores, avoiding sphere and draft joins, and the half body + mirror for fillets across a revolve seam. The intersect after a bore also gave the right volume. Build the drawing directly, keep checkpoints and analytic volume checks, and use the rules below only when a step really fails. The full list, with what still fails, is in `solidcraft-speed-modeling-lessons` section 0.
 
 ## 1. Build order (fewest failures)
 1. Base body from one profile sketch, extruded symmetric (operation new).

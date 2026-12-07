@@ -2,8 +2,10 @@ SolidCraft-Agent-Skills
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
 This repository contains four skills that are copied from the
-SolidCraft project (https://github.com/tangency-labs/solidcraft, version 0.24.0,
-commit 9cba66c14d38d17504d0c3efb9e04194435743b7, folder `skills/`):
+SolidCraft project (https://github.com/tangency-labs/solidcraft, first from version
+0.24.0, commit 9cba66c14d38d17504d0c3efb9e04194435743b7, and in December 2026 synced
+with version 0.57.0, tag v0.57.0, commit 7e2995b7b28dc8bde00ff9159c191839a95634f6,
+folder `skills/`):
 
   skills/solidcraft-modeling
   skills/solidcraft-editing
@@ -19,7 +21,17 @@ gained a table of the old and new tools. Each modified SKILL.md says so at the
 top. Also in December 2026, the reference.md of solidcraft-modeling and
 solidcraft-mechanisms was split into a core (reference.md, read before the first
 call) and files in reference/ read on demand, and some sections of their SKILL.md
-moved there too; the text was moved, not rewritten, apart from the pointers. solidcraft-checking keeps its 0.24.0 tool names (it drives the CLI).
+moved there too; the text was moved, not rewritten, apart from the pointers. solidcraft-checking keeps the upstream tool names (it drives the CLI).
+In the 0.57.0 sync the upstream changes since 0.24.0 were merged into these
+copies with the same tool-name mapping; new upstream sections went into new
+on-demand files (solidcraft-modeling/reference/command-scripts.md and
+more-features.md, solidcraft-mechanisms/reference/linked-subassemblies.md).
+
+skills/solidcraft-sheet-metal/references/official-057-reference.md is adapted
+from the reference.md of the official `solidcraft-sheetmetal` skill of the same
+SolidCraft release (0.57.0, commit above), under Apache-2.0: the sections this
+collection's sheet-metal skill did not cover, with tool names mapped and links to
+SolidCraft's source tree replaced by plain names.
 
 SolidCraft is dual-licensed under MIT or Apache-2.0, at the user's option.
 Copyright (c) 2026 SolidCraft contributors. These copies are used under

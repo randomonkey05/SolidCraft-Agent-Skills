@@ -5,7 +5,7 @@ description: Use first on any SolidCraft task (new part, edit, assembly, mechani
 
 # SolidCraft skill router
 
-Checked on SolidCraft 0.53 (router used on the NEMA 17 bracket example).
+Checked on SolidCraft 0.57 (routes and triggers checked against the 0.57 skills with `check_router.py`; router used on the NEMA 17 bracket example on 0.53).
 
 Read this first, then load only what the route says. Loading every
 solidcraft-* skill wastes context and mixes rules from different regimes.

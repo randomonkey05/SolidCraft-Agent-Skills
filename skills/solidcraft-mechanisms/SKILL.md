@@ -5,9 +5,9 @@ description: Use when building, driving or animating an assembly or mechanism in
 
 # SolidCraft mechanisms
 
-Checked on SolidCraft 0.24 (official skill; MCP tool names updated for 0.53).
+Checked on SolidCraft 0.57 (synced with the official 0.57.0 skill; a revolute join, `joint.drive` and `joint.find_limits` re-run on 0.57: a 30 mm arm turned 90 deg moved its centre from (15, 0) to (0, 15) about the pin, exactly).
 
-> Modified copy: based on the SolidCraft 0.24.0 skill, with notes added by SolidCraft-Agent-Skills the MCP tool names updated for SolidCraft 0.53 (see the tool table in `solidcraft-modeling/reference.md`), and the reference split into a core read first and files in `reference/` read on demand.
+> Modified copy: based on the SolidCraft 0.57.0 skill (first copied from 0.24.0), with notes added by SolidCraft-Agent-Skills, the MCP tool names updated for SolidCraft 0.53-0.57 (see the tool table in `solidcraft-modeling/reference.md`), and the reference split into a core read first and files in `reference/` read on demand.
 
 ## Overview
 An assembly is components placed by joints. Work the mechanism out as world points and axes first: every pin, slide and hinge, which part each one joins, and the value you expect at each pose. Then give every joint origin by those coordinates, and check each step against a number you computed yourself. A drive that reports success can still have moved nothing. Joint origins, types and the common command shapes are in `reference.md` next to this file; gears and cams, motion studies, a worked example, the traps, reply sizes and animation are in `reference/`, read when needed. To build the parts themselves, use `solidcraft-modeling`.
@@ -17,8 +17,8 @@ Written against SolidCraft `main` after 0.11.1, which counts the degrees of free
 ## Before the first call
 1. Read `reference.md` next to this file (in SolidCraft's own chat, where this file is not on disk, call `skill_reference {"skill":"solidcraft-mechanisms"}` instead). Do not read both: the built-in copy is the whole reference and may name tools removed in 0.53 (map them with the tool table in `solidcraft-modeling/reference.md`).
 2. **Open:** if the design is not open yet, run `doc.open {path}` (add `new_tab: true` to keep the current design open). When the server is bridged to the app and the current design is `dirty`, ask before opening anything.
-3. **Map it:** run `inspect_design {"measure":false,"sketches":false}`, then `call_command joint.list`. `joint.list` shows `fixed` (the grounded occurrences, always with the root, 0), `dof` per occurrence, `conflicts`, the joints, links and named origins, at about 0.5 KB per joint. `call_command motion.list` lists the motion studies.
-4. **Existing design:** take `edit.checkpoint` in its own call before you move bodies into components. `edit.restore_checkpoint {checkpoint}` goes back exactly.
+3. **Map it:** run `inspect_design {"measure":false,"sketches":false}`, then `call_command joint.list`. `joint.list` shows `fixed` (the grounded occurrences, always with the root, 0), `dof` per occurrence, `conflicts`, the joints, links and named origins, at about 0.5 KB per joint, and `rigid_groups`: one row per imported assembly whose parts move as one (`component.unlock {component}` releases them). On a design with many joints (or an assembly imported before rigid groups, with hundreds of rigid joints, one per placement) use `inspect_design {"joints":"summary"}`, and run `call_command joint.list {"moving_only":true, "dof_free_only":true, "summary":true}`: only the joints that move, the occurrences that can still move, every joint counted by type and `omitted` counting what was left out; `occurrences: [names]` keeps the joints at those parts and inside them, `kinds`, `exclude_rigid` and `exclude_rigid_groups` narrow further. `call_command motion.list` lists the motion studies.
+4. **Existing design:** take `edit.checkpoint` in its own call before you move bodies into components. `edit.restore_checkpoint {checkpoint}` goes back exactly, once: restoring uses the checkpoint up, so take a new one to go back again.
 5. **Write the plan:**
    - the components, and which one is grounded
    - each joint: type, the two occurrences, its world point and axis, limits
@@ -30,6 +30,7 @@ Written against SolidCraft `main` after 0.11.1, which counts the degrees of free
 1. **Components and grounding.**
    - Bodies made in the root go into components with `component.create {"name":..., "parent":"root", "activate":false}`, then `component.move_bodies {"bodies":[...], "component":...}`.
    - A part that moves in two pieces, such as an actuator's barrel and rod, becomes two components.
+   - A design saved in its own file comes in with `component.insert_design {"path":..., "translate":[x,y,z]}` (`"reuse":true` places it again; `"structure":true` keeps its components as a linked subassembly, rigid until `component.link_mode ... flexible:true`): `reference/linked-subassemblies.md`.
    - Ground the base: `occurrence.ground {"occurrence":"Frame:1", "grounded":true}`. The design's first top-level part is grounded when it is made; check `joint.list` `fixed`, and unground it (`"grounded":false`) if it is not the base. A grounded part refuses `occurrence.move`. Occurrences are named `<component>:<n>`. Joint commands also take a component name (its first occurrence); `occurrence.ground` does not.
 2. **Open-chain joints in one batch.** Read `occurrence.properties` of each moving occurrence before the batch and after it. If something moved, split the batch to find the joint.
 3. **Each joint that closes a loop, in a call of its own.** Then check `conflicts` in its reply.
@@ -41,7 +42,7 @@ Written against SolidCraft `main` after 0.11.1, which counts the degrees of free
 - **Pass `flip: true`** when both origins are the same world point and axis, which is the case when you join parts where they sit. Without it, b's z mates against a's and part b turns 180 degrees.
 - **Parts already in place:** `joint.as_built {"type":..., "a":..., "b":..., "at":{origin}, "name":..., "limits":[[min,max]]}` keeps them where they are.
 - **Values and limits** are degrees for angles and mm for distances. An angle turns right-handed about the joint's z. A drive past a joint's own limits is clamped to them, which is not a failure. A new joint starts at its `values` (default 0); one outside the limits starts at the nearer limit, so the part turns there as it is joined, and the reply's `warnings` say so. `value` drives a joint's first value and `values` the ones it lists; the others keep theirs.
-- **Every chain must reach something grounded.** A part that is neither grounded nor joined to a grounded part is never placed. A drive on a joint in that chain moves nothing and answers `moved: false`, with a `reason` and the part joined to nothing as `unconnected`. `joint.list` lists such chains under `floating`, and their occurrences have `dof: 6`. Fix it with `joint.rigid_group {"occurrences":["Frame:1", ...]}`, or with a joint to the grounded structure.
+- **Every chain must reach something grounded.** A chain that is neither grounded nor joined to a grounded part holds one of its own parts where the design has it and places the rest, so its parts sit on their joints; only a drive moves nothing there, answering `moved: false` with a `reason` and the part joined to nothing as `unconnected`. `joint.list` lists such chains under `floating`. Fix it with `joint.rigid_group {"occurrences":["Frame:1", ...]}`, or with a joint to the grounded structure.
 
 ## Linked and closed motion
 - **Motion links:** `joint.motion_link {"a":..., "b":..., "ratio":r, "offset":o}` sets b = r·a + o, clamped to b's own limits. `ratio` is b's units per a's: a pinion that moves its rack 0.5 mm per degree takes `ratio: 0.5`. `offset` is in b's units: degrees for an angle, mm for a distance, or an expression. A mirrored part takes `ratio: -1`, and limits mirrored too. Chains (a drives b, b drives c) work in any order of creation. Drive only the head of a chain.
@@ -59,7 +60,7 @@ Written against SolidCraft `main` after 0.11.1, which counts the degrees of free
 Contact sets stop a drive where two bodies would pass through each other; a motion study keys only the driving joints. For `contact.*`, `motion.study`, `motion.play`, `motion.export`, traces, plots, interference and `joint.sweep`, read `reference/motion-studies.md`.
 
 ## Verify
-- **Each joint:** `call_command occurrence.properties {"occurrence":"Wing:1"}` (under 1 KB) gives the world bbox and centre of mass of one occurrence. Joining must not move them.
+- **Each joint:** `call_command occurrence.properties {"occurrence":"Wing:1"}` (about 2 KB) gives the world bbox, centre of mass and inertia of one occurrence. Joining must not move them.
 - **Each drive:** compute the expected value of every follower, and read it back from `joint.list` (degrees and mm, with `unit`). For an actuator from root R to tip T on a panel hinged at H: `L(θ) = |T(θ) - R|`, where `T(θ)` is T turned by θ about the hinge axis through H, and the stroke is `L(θ) - L(0)`. A closed loop matches to 1e-6 mm.
 - **Each stop:** solve for where the limit is reached, and compare with the value the drive stopped at. Stops are found by bisection, so they land within about 0.01 degrees.
 - **Links:** b must equal r·a + o exactly, unless that is outside b's limits; then b sits at the limit and the mirror stops following.

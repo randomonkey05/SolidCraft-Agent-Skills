@@ -5,6 +5,8 @@ description: Use before telling the user that a SolidCraft model, export or draw
 
 # Delivery gate
 
+Checked on SolidCraft 0.57 (the commands it names checked against the 0.57 server; the checks are version independent).
+
 An export that succeeded only proves a file was written. Check the final files, not the working design, before saying "done".
 
 (Idea source: the final-verification, artifact-inspection and evidence-ledger gates of capwitf/mechanical-cad-skills, MIT. Rewritten for SolidCraft; no text copied.)
@@ -17,7 +19,7 @@ An export that succeeded only proves a file was written. Check the final files, 
 | Non-empty | size > 0; STL: triangle count > 0 and a bounding box; DXF: entity count by type and layer names; PDF: page count; STEP: header and entity count |
 | Matches the design | bounding box and volume of the export (re-open the STEP in SolidCraft, or parse the STL/DXF) agree with the last `measure`, in mm |
 | Final look | a picture of the model (`view.isometric` or `view.apply`, then `render.start {}` and `render.export {path, job}`; iso, plus top or underside when features hide there) and send it to the user |
-| Source can regenerate | the saved `.solidcraft` or the parameter list is next to the exports |
+| Source can regenerate | the saved `.sc` design (`.solidcraft` before 0.5x) or the parameter list is next to the exports |
 
 Limits to remember:
 - Reading a STEP as text proves a STEP container with entities, not valid solid geometry. Re-open it to confirm.
