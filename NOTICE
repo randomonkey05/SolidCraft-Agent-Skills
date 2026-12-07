@@ -22,6 +22,8 @@ top. Also in December 2026, the reference.md of solidcraft-modeling and
 solidcraft-mechanisms was split into a core (reference.md, read before the first
 call) and files in reference/ read on demand, and some sections of their SKILL.md
 moved there too; the text was moved, not rewritten, apart from the pointers. solidcraft-checking keeps the upstream tool names (it drives the CLI).
+Also in December 2026 the text of solidcraft-modeling and solidcraft-mechanisms was shortened (terse wording,
+same commands, numbers and errors) and more sections moved to on-demand files.
 In the 0.57.0 sync the upstream changes since 0.24.0 were merged into these
 copies with the same tool-name mapping; new upstream sections went into new
 on-demand files (solidcraft-modeling/reference/command-scripts.md and

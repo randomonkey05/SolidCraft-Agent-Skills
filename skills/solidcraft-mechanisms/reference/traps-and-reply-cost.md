@@ -24,6 +24,14 @@ Part of the `solidcraft-mechanisms` skill, split out of `SKILL.md` and `referenc
 | Rigid hoses, cables or springs drift as the mechanism moves | Bodies don't bend. Hide them with `browser.visibility`, or model them per link. |
 | A URDF export lacks a joint | `file.export` to `.urdf` leaves out each joint that closes a loop, with a warning, because URDF is a tree. |
 
+## `joint.reach` (inverse kinematics) in full
+
+- `joint.reach` (inverse kinematics): moves the joints on the occurrence's chain so its point `at` (world, where it is now; default: the centre of its bodies) gets to `point`, from the pose it is in to the nearest one, within limits, through motion links, and with closed loops kept closed. `z` with `axis` (world, now; default its own z) also turns that axis. `joints: [...]` moves only those (loop followers still follow). The reply: `reached`, `error_mm` (and `error_deg`), `point` where it ended, `values` of the joints that moved, `moved`, and when short, `stopped_by_limit: [{joint, value, limit}]` or `stopped_by_loop: {joint}`. A part that nothing moves answers `moved: false` with a `reason`. `from: [{joint, values}]` (joint.list's units) starts those joints there instead of where the design has them: the viewport's joint drag shows its frames without changing the design and applies the last one this way on release. Contact sets are not checked; check with `contact.check` afterwards.
+
+## Big assemblies: keeping `joint.list` small
+
+On a design with many joints (or an assembly imported before rigid groups, with hundreds of rigid joints, one per placement) use `inspect_design {"joints":"summary"}`, and run `call_command joint.list {"moving_only":true, "dof_free_only":true, "summary":true}`: only the joints that move, the occurrences that can still move, every joint counted by type and `omitted` counting what was left out; `occurrences: [names]` keeps the joints at those parts and inside them, `kinds`, `exclude_rigid` and `exclude_rigid_groups` narrow further.
+
 ## Reply cost
 
 | Call | Size |

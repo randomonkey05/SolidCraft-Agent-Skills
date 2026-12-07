@@ -40,3 +40,16 @@ Part of the `solidcraft-modeling` reference, split out of `reference.md` to be r
 ## Camera (`view.apply`, the camera `render.start` uses) (tested on 0.29.0)
 - Observer azimuth = -90 deg - yaw. Front view yaw 0, left +pi/2, right -pi/2, back pi; iso is yaw -pi/4, pitch 0.615.
 - `camera: {target, yaw, pitch, distance, fov?}` (radians, mm). A row of parts about 600 mm long fitted in the frame with distance about 650 and pitch 0.45.
+
+## Positions and pictures
+
+- **Positions:** `measure` does not say where a feature sits.
+  - Asymmetric part: check the COM shift you computed.
+  - Symmetric part (mirror, pattern): COM does not move. Take a top-view picture (`view.top`, `render.start`, `render.export`) and compare pixel distances against a known size.
+  - Round holes and bosses: `body_topology {"body":"Body1","faces":"cylinders"}`, one entry per cylinder (`radius`, `origin`, `axis`, `extent`, merged `names`), a few lines. Holes of one radius on one axis (blind holes from both sides) merge into one entry whose `extent` spans the material between them: check depths with the `measure` volume. Square holes and rectangular bosses have no entry: use the top view.
+  - Full `body_topology` is a last resort: 25-45 KB, cylinders split into half faces.
+- **Final look:** `view.isometric` (and `view.fit`), then `render.start {}` and `render.export {path, job}` with the returned `job`: a 1024 x 768 PNG of the app's current camera. `view.top` for features inside walls, which iso hides. Bridged server: `view.isometric` and `view.top` turn the user's camera; restore with `view.apply` if they want their view kept.
+
+## Comparing proposals
+
+- **Compare proposals:** `call_command inspect.parameter_variants` with named value sets, when several parameters change together or to try values without keeping them. Compare baseline and each result's volume, mass, regressions before choosing. Every variant starts from the open design and leaves it unchanged.

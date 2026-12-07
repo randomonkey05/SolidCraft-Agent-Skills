@@ -78,7 +78,7 @@ Keep it short:
 4. **Unverified**: not checked or blocked, with the next smallest action.
 5. Open risks.
 
-Do not write "all good" unless every required check passed.
+Do not write "all good" unless every required check passed. Not allowed without evidence: "strong enough", "fits the real X", "no interference", "manufacturable", "production ready". For a no-reference design, Verified also covers `measure`, `body_topology`, a `parameters.change` test and a section or top-view screenshot; Unverified covers a missing load, material grade, tolerance or the real mating part.
 
 ## When a check fails
 Name the check, classify the cause (stale file, export failed, blank result, wrong format, geometry, missing tool), fix the design rather than the preview, re-export, and re-check from the new file.

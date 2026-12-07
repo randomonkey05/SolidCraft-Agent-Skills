@@ -81,7 +81,7 @@ S = [
      ["R8"], [],
      {"modeling", "assemblies"}, {"mechanisms"}),
     ("Robot arm joint 2 with cycloidal reducer, animate the motion",
-     ["R9"], ["T12"],
+     ["R9"], ["T12", "T13"],
      {"modeling", "mechanisms", "assemblies", "step-parts"}, set()),
     ("Vase with twist sweep, then cut a drain hole",
      ["R10"], ["T2"],

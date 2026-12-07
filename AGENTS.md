@@ -26,6 +26,7 @@ A collection of Agent Skills for modelling in SolidCraft through its MCP server.
 | add a worked example | [examples/CONTEXT.md](examples/CONTEXT.md) and `_templates/example/` | links pass, README list updated |
 | adapt material from another repo | [CONTEXT.md](CONTEXT.md), step 1 (licence) | NOTICE entry written |
 | release | [CONTEXT.md](CONTEXT.md), step 5 | tag pushed |
+| shorten a skill (a route is over budget) | [skills/CONTEXT.md](skills/CONTEXT.md), Writing style | `python scripts/payload_diff.py OLD NEW` shows nothing lost |
 | report status | `python scripts/readme_table.py --check` and `python skills/solidcraft-index/scripts/check_router.py` | report their output |
 
 Do not load the whole `skills/` folder: open only the skill the task names.
@@ -34,6 +35,6 @@ Do not load the whole `skills/` folder: open only the skill the task names.
 
 - `skills/` keeps its name and depth: install commands, upload zips and copies already installed by users depend on `skills/solidcraft-*`.
 - `scripts/` instead of `_tools/`: CI, README and NOTICE name it.
-- The four official skills keep SolidCraft's file names (`reference.md`, `reference/`). In `solidcraft-modeling` and `solidcraft-mechanisms` the reference is split into a core and on-demand files, so a diff against upstream compares the concatenation.
+- The four official skills keep SolidCraft's file names (`reference.md`, `reference/`) but not its wording: they are shortened and split into a core plus on-demand files, so an upstream sync merges by meaning, not by diff (CONTEXT.md, step 2).
 - The README is the GitHub front page, not a catalog for agents: its skills table is generated, the rest points here.
-- Eight of the 13 routes in `solidcraft-index` still load 8,000-11,500 tokens at the start (`check_router.py` warns). The router's base + 2 skills plus the index already reach about 8,000; going lower means dropping to base + 1 at the start.
+- Three routes stay over the 8,000-token start budget (`check_router.py` warns): R3 and R13 by about 2 %, R7 (flat pack) by about 15 %, because `solidcraft-modeling` alone is about 3,900 tokens and sheet metal needs two skills. Going lower means base + 1 at the start. R9 uses `solidcraft-mechanisms` as its base and loads `solidcraft-modeling` on trigger T13.
