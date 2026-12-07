@@ -34,7 +34,7 @@ Contributions are welcome. Found a failure or a workaround? [Open a "New lesson"
 | [`solidcraft-hole-fastener-rules`](skills/solidcraft-hole-fastener-rules/SKILL.md) | Use when a SolidCraft part needs screw holes, tapped holes, counterbores, slots, pockets or spur gears and you need starting values: clearance and tap-drill sizes, hole edge distance, web and wall minimums by process, and spur gear formulas. Reference data for the requirements, sanity and delivery checks; confirm per process before relying on it. | not stamped | adapted from solidworks-automation-skill (MIT) |
 <!-- skills-table:end -->
 
-The four official skills are copied from SolidCraft 0.24.0, with the MCP tool names updated for 0.53 (see [NOTICE](NOTICE)). Three more are adapted from [earthtojake/text-to-cad](https://github.com/earthtojake/text-to-cad) (MIT, see [NOTICE](NOTICE)), and `solidcraft-3d-print-dfm` gained a cross-check against the published limits in the same project. Three more (`solidcraft-requirements-and-sanity`, `solidcraft-delivery-gate`, `solidcraft-hole-fastener-rules`) take ideas from two other MIT projects, rewritten for SolidCraft (see [NOTICE](NOTICE)). The other eleven are original to this repository (counting `solidcraft-3d-print-dfm` and the `solidcraft-index` router).
+The Origin column says where each skill comes from: the official ones are copied from SolidCraft 0.24.0 with the MCP tool names updated for 0.53, the adapted ones are rewritten from MIT-licensed projects, and the rest are original to this repository. Sources, commits and licences are in [NOTICE](NOTICE).
 
 ## Example: a dog-leg mechanism, before and after
 
@@ -83,16 +83,7 @@ Copy-Item -Recurse SolidCraft-Agent-Skills\skills\solidcraft-* $HOME\.claude\ski
 
 ## Maintenance
 
-Each skill's `SKILL.md` carries a `Checked on SolidCraft X.Y` line under its title: the last version its SolidCraft-specific notes were tested on. The table above is generated from the skills, so do not edit it by hand. Run from the repository root:
-
-```sh
-python scripts/readme_table.py                       # rewrite the skills table from each skill's description and stamp
-python skills/solidcraft-index/scripts/check_router.py   # router tables vs real skills; warns on big routes and old stamps
-python scripts/links.py                              # every relative link resolves
-python scripts/build_zips.py                         # one upload zip per skill in dist/
-```
-
-The `checks` workflow runs the first three on every push and pull request. Pushing a tag such as `v0.53.1` builds the zips and attaches them to a GitHub release.
+Each skill's `SKILL.md` carries a `Checked on SolidCraft X.Y` line under its title: the last version its SolidCraft-specific notes were tested on. The table above is generated from the skills, so do not edit it by hand. How a change moves from a lesson to a release, with the commands to run, is in [CONTEXT.md](CONTEXT.md); agents maintaining the repo start at [AGENTS.md](AGENTS.md).
 
 ## Known limits
 
