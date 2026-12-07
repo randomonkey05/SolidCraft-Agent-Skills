@@ -5,6 +5,8 @@ description: Use when designing any SolidCraft model meant for FDM 3D printing (
 
 # FDM design-for-print checklist (SolidCraft -> desktop FDM printer)
 
+Checked on SolidCraft 0.53 (SolidCraft notes only; print values are separate and marked UNVERIFIED where untested).
+
 Written for a 0.4 mm nozzle on a Bambu Lab A1 mini (180 x 180 x 180 mm bed). The rules come from a public DFM guide (Unionfab, 2026) plus lessons from real prints. Items marked (UNVERIFIED) are working values that no real print has confirmed yet. Adjust them to your own printer and tell the maintainers what you measured.
 
 ## Before modelling

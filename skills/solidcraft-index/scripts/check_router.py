@@ -119,6 +119,36 @@ for title, rids, fired, need, not_start in S:
     if early:
         errors.append(f"'{title}': loaded too early {sorted(early)}")
 
+# 5. warnings (do not fail): start-of-task load per route, version stamps.
+BUDGET = 8000  # tokens; ICM guideline for one step's full context
+
+
+def tokens(skill: str) -> int:
+    d = skills_dir / skill
+    files = [d / "SKILL.md", d / "reference.md"]  # a root reference.md is read up front
+    return sum(f.stat().st_size for f in files if f.exists()) // 4
+
+
+warnings = []
+index_cost = tokens("solidcraft-index")
+for rid, r in routes.items():
+    cost = index_cost + sum(tokens(n) for n in r["start"] if n in existing)
+    if cost > BUDGET:
+        warnings.append(f"{rid}: about {cost} tokens loaded at start (guideline {BUDGET})")
+
+readme = skills_dir.parent / "README.md"
+m = re.search(r"\*\*Version (\d+\.\d+)", readme.read_text(encoding="utf-8")) if readme.exists() else None
+current = tuple(map(int, m.group(1).split("."))) if m else None
+stamp = re.compile(r"^Checked on SolidCraft (\d+)\.(\d+)", re.M)
+for n in sorted(existing):
+    s = stamp.search((skills_dir / n / "SKILL.md").read_text(encoding="utf-8"))
+    if not s:
+        warnings.append(f"{n}: no 'Checked on SolidCraft X.Y' line")
+    elif current and (int(s.group(1)), int(s.group(2))) < current:
+        warnings.append(f"{n}: checked on {s.group(1)}.{s.group(2)}, collection is at {current[0]}.{current[1]}")
+if warnings:
+    print("\nWARN " + "\nWARN ".join(warnings))
+
 print(f"\n{len(routes)} routes, {len(triggers)} triggers, "
       f"{len(existing) - 1} skills, {len((reached & existing) - {"solidcraft-index"})} reachable")
 print("\n".join(errors) if errors else "ALL CHECKS PASSED")

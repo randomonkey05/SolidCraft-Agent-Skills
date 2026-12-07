@@ -50,7 +50,7 @@ Bend maths: BA = (R + K*t) * angle_rad. The outer setback at 90 deg = R + t. Fla
 ## 5. Cuts and features
 - Holes on flat panels parallel to the sketch plane can be cut folded (sketch plus `solid.extrude cut distance t`).
 - Features on bends or on non-parallel panels: `sheet.unfold`, sketch on XY at z=0 in FLAT coordinates, extrude cut, then `sheet.refold`. Cutting folded is refused (`machining intersects a folded bend`). Shape changes of the whole strip (tapers, wide slots, U notches, rounded corners) are done this way, in one sketch.
-- Use cut planes just outside the sheet (offset) with distance > thickness. Avoid tool faces coplanar with sheet faces (they can hang the app).
+- Use cut planes just outside the sheet (offset) with distance > thickness. Avoid tool faces coplanar with sheet faces (they hung the app on 0.24-0.30; not retested on 0.53, see `solidcraft-speed-modeling-lessons` section 0).
 - Rounded corners: never `solid.fillet` on sheet metal (it is dropped after refold). Cut each corner in the unfolded state with a closed sketch (lines plus an arc, tangent to both edges). Slots: `sketch.slot.center_to_center`.
 - A sketch plane's normal is x_dir x y_dir, and a cut with a positive distance goes along that normal. Use a negative distance (or flip the plane) when the cut changes no bodies. A new-body extrude may ignore `flip`: measure the bbox.
 
@@ -70,6 +70,6 @@ Before sending a flat pattern to a shop, run the manufacturability review in `so
 - Device calls time out at about 60 s. Save a checkpoint before risky operations. If a function fails or hangs, do not retry it: call `pending` once and tell the user. If every call says no SolidCraft app is listening on 127.0.0.1:7878, the app is closed: ask the user to open it.
 - Name sketches uniquely. Reusing a name after `edit.undo` keeps the old geometry.
 - The hem edge choice and `flip` decide the direction. Verify the bbox after each hem and `edit.undo` if it is wrong.
-- Cylinder or counterbore tools starting coplanar with a face hung the app twice: start 0.5-1 mm inside empty space.
+- Cylinder or counterbore tools starting coplanar with a face hung the app twice (0.24-0.30; not retested on 0.53): start 0.5-1 mm inside empty space.
 - Perforate is not geometry. Cut real holes if the B-rep needs them (budget about 700 holes per sheet, see `solidcraft-sheet-metal-flatpack`).
 - Use the counts as a sanity check: after contour, hem and holes the clamp had 10 cylinder faces (`face_types` in `measure`).

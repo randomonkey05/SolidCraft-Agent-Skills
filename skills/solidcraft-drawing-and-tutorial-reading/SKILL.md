@@ -5,6 +5,8 @@ description: Use when a SolidCraft model must be built from a drawing, PDF, tuto
 
 # Reading drawings, PDFs, videos and transcripts for SolidCraft
 
+Checked on SolidCraft 0.53.
+
 Use with `solidcraft-modeling` (commands), `solidcraft-tutorial-recipes` (validated recipes and traps) and `solidcraft-sweep-and-boolean-hangs`.
 
 ## 1. Extract the source

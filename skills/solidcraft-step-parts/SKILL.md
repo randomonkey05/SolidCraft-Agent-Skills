@@ -5,6 +5,8 @@ description: Use when a SolidCraft assembly needs real purchasable parts (screws
 
 # Real hardware in assemblies (step.parts to SolidCraft)
 
+Checked on SolidCraft 0.25.
+
 Adapted from the `step-parts` skill of earthtojake/text-to-cad (MIT, see NOTICE). The workflow and the helper script are rewritten for SolidCraft. Everything marked "verified" was run on SolidCraft 0.25.1 in October 2026.
 
 Search the catalog BEFORE modelling a placeholder cylinder for a screw or a bearing. A real part gives the right envelope, mass and hole size, and the assembly stays honest.

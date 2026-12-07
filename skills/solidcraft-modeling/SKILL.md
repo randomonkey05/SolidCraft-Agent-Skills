@@ -5,6 +5,8 @@ description: Use when building a new part, enclosure, bracket, plate, flange or 
 
 # SolidCraft modeling
 
+Checked on SolidCraft 0.29 (behaviour notes; MCP tool names updated for 0.53).
+
 > Modified copy: based on the SolidCraft 0.24.0 skill, with notes added by SolidCraft-Agent-Skills and the MCP tool names updated for SolidCraft 0.53 (see the tool table in `solidcraft-modeling/reference.md`).
 
 ## Overview

@@ -1,0 +1,47 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Router tables match the skills
+        run: python skills/solidcraft-index/scripts/check_router.py
+      - name: README skills table is generated
+        run: python scripts/readme_table.py --check
+      - name: Every relative link resolves
+        run: python scripts/links.py
+      - name: Build upload zips
+        run: python scripts/build_zips.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skill-zips
+          path: dist/*.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: skill-zips
+          path: dist
+      - name: Attach the zips to a release for this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes "Skill zips for upload to the Claude apps. Each zip has the skill folder as its root."

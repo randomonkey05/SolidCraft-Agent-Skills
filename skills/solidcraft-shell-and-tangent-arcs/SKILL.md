@@ -5,6 +5,8 @@ description: Use when applying solid.shell (hollowing, underside cavities, open 
 
 # solid.shell in SolidCraft: how it works, how it fails, how to get around it
 
+Checked on SolidCraft 0.53.
+
 ## SolidCraft 0.53 note
 On 0.53 (solidcore kernel) both failures below were retested and no longer happen: a teardrop outline with tangent points rounded to 5 decimals shelled in 4.4 s, a shell whose wall equals an existing bore's wall finished in 6.8 s, and a filleted box shelled in 1.9 s. Try the native shell first; keep the fallbacks for a shell that really fails.
 

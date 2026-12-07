@@ -5,6 +5,8 @@ description: Use when asked for an engineering drawing, a dimensioned sheet, a s
 
 # Engineering drawings from SolidCraft
 
+Checked on SolidCraft 0.25.
+
 The content checklist is adapted from the `engineering-drawing` skill of earthtojake/text-to-cad (MIT, see NOTICE). That skill generates a PDF through its own `cadgen` engine, which SolidCraft does not have, so this skill covers what a drawing must contain and what SolidCraft can supply. SolidCraft 0.25.1 does not lay out a dimensioned ISO sheet by itself, so the sheet comes from `assets/sheet-template-a2.dxf`.
 
 A drawing is a document derived from the part. Every number on it should come from the model (measured), not retyped, so that changing the model changes the drawing.
@@ -28,7 +30,7 @@ A drawing is a document derived from the part. Every number on it should come fr
 ## SolidWorks-classic sheet (house format)
 The user's preferred drawing format is the classic SolidWorks A2 sheet. A ready template and a worked example are included:
 - `assets/sheet-template-a2.dxf`: empty A2 sheet (mm, `$INSUNITS` 4); other sizes (A4 portrait, A3, A1) come from the script. A2: outer frame 15..589 x 5..415, inner frame 20..584 x 10..410 (outer 5 mm from the sheet edge, inner 5 mm further, same on every size), zone ticks every 50 mm (columns 12..1 right to left, rows A..H bottom to top), title block 180 wide, 404..584 x 10..65.2 with DRAWN / CHK'D / APPV'D / MFG / Q.A, NAME / SIGNATURE / DATE, FINISH, MATERIAL, WEIGHT, TITLE, DWG NO., REVISION, SCALE, SHEET n OF m, size "A2", the "unless otherwise specified" block (dimensions in millimetres, surface finish, linear and angular tolerance) and "DEBURR AND BREAK SHARP EDGES". Regenerate with a size, title and scale: `python scripts/make_sheet_template.py out.dxf --size A2 --title NAME --scale 1:10 [--material ...]` (needs `ezdxf`). The educational watermark of the source file is deliberately not copied.
-- `references/playseat-wood.DXF` and `references/playseat-wood.STEP.gz` (gunzip first): the SolidWorks 2026 export that the template was taken from, and the model it shows. Use it to see how a full sheet is laid out. It is a reference for the format, not a part to reuse.
+- `references/playseat-wood.DXF`: the SolidWorks 2026 export that the template was taken from. Use it to see how a full sheet is laid out. It is a reference for the format, not a part to reuse. The model it shows (`playseat-wood.STEP.gz`, 12.8 MB, gunzip first) is kept out of the skill to keep the upload small: it is in the repository at `examples/engineering-drawing-reference/`. The counts below were taken from it, so you do not need it to apply the placeholder rule.
 
 General assets inside the DXF (reusable as they are):
 | Asset | Detail |
