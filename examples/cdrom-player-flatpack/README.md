@@ -2,8 +2,6 @@
 
 Two models of the same laser-cut flat-pack enclosure (the das_POD CD-ROM Player 01), built in SolidCraft. They show the range of the [`solidcraft-sheet-metal-flatpack`](../../skills/solidcraft-sheet-metal-flatpack/SKILL.md) skill: **large folded panels** and **round ear tabs placed where the screws go**.
 
-These are the repository author's own approximate reconstructions, made for teaching. Dimensions were read from video frames and carry about +-8-10 % (see [the analysis](../../skills/solidcraft-sheet-metal-flatpack/references/cdrom-player-das-pod-analysis.md)). The internals (drive, boards, jacks, fasteners) are placeholders. They are **not manufacturing files**, there are no cut-ready flat patterns here, and the repository has no affiliation with the maker.
-
 ## Files
 
 | Version | 3D model (any viewer or slicer) | Editable SolidCraft design |
@@ -42,3 +40,7 @@ These are the repository author's own approximate reconstructions, made for teac
 | `PCB_Controlo`, `PCBs_Traseira` | Control board, rear boards |
 
 v2 uses English names.
+
+## What is and is not verified
+
+These are the repository author's own approximate reconstructions, made for teaching. Dimensions were read from video frames and carry about +-8-10 % (see [the analysis](../../skills/solidcraft-sheet-metal-flatpack/references/cdrom-player-das-pod-analysis.md)). The internals (drive, boards, jacks, fasteners) are placeholders. They are **not manufacturing files**, there are no cut-ready flat patterns here, and the repository has no affiliation with the maker.

@@ -2,8 +2,6 @@
 
 Rebuilds of the two silent sheet-metal tutorial videos by the YouTube channel [Elite Engineers](https://www.youtube.com/@elite_engineers): a **phone stand** (contour flange plus cuts made in the flat state) and a **chamfered block converted to sheet metal** (`sheet.convert`). They are the reference models for recipes 6 and 7 of the [`solidcraft-sheet-metal`](../../skills/solidcraft-sheet-metal/SKILL.md) skill. How the dimensions were read and where the rebuilds differ from the videos is in [the reference note](../../skills/solidcraft-sheet-metal/references/elite-engineers-phone-stand-and-convert.md).
 
-These are the repository author's own rebuilds, with dimensions read from video frames (about +-2-3 %). The repository has no affiliation with the channel. Watch the original videos for the full demonstration.
-
 ## Files
 
 | Model | 3D model (any viewer) | Editable SolidCraft design | Flat pattern | Bend table |
@@ -34,3 +32,9 @@ Feature and body names are in Portuguese.
 | `CortePlano` | Cut in the flat state |
 | `Furo` | Hole |
 | `Suporte` | Stand (body name in the phone-stand 3MF and bend table) |
+
+## What is and is not verified
+
+These are the repository author's own rebuilds, with dimensions read from video frames (about +-2-3 %). The repository has no affiliation with the channel. Watch the original videos for the full demonstration.
+
+Open point: which side the bend table measures `up` and `down` from (see the phone stand above).

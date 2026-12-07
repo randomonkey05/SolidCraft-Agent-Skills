@@ -16,7 +16,10 @@ and solidcraft-mechanisms the names of the MCP tools were updated for SolidCraft
 0.53 (call_command, find_commands, file.save, render.export and the other
 commands that replaced the removed tools), and solidcraft-modeling/reference.md
 gained a table of the old and new tools. Each modified SKILL.md says so at the
-top. solidcraft-checking keeps its 0.24.0 tool names (it drives the CLI).
+top. Also in December 2026, the reference.md of solidcraft-modeling and
+solidcraft-mechanisms was split into a core (reference.md, read before the first
+call) and files in reference/ read on demand, and some sections of their SKILL.md
+moved there too; the text was moved, not rewritten, apart from the pointers. solidcraft-checking keeps its 0.24.0 tool names (it drives the CLI).
 
 SolidCraft is dual-licensed under MIT or Apache-2.0, at the user's option.
 Copyright (c) 2026 SolidCraft contributors. These copies are used under
