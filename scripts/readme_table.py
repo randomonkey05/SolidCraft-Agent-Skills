@@ -11,6 +11,7 @@ The table sits between <!-- skills-table:start --> and <!-- skills-table:end -->
 written twice by hand. Only the origin of each skill lives here, because it is
 about the repository, not about what the skill does. Standard library only.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -53,7 +54,8 @@ def frontmatter(text: str) -> dict:
     for line in (m.group(1) if m else "").splitlines():
         if ":" in line:
             k, v = line.split(":", 1)
-            out[k.strip()] = v.strip().strip('"')
+            value = v.strip()
+            out[k.strip()] = json.loads(value) if value.startswith('"') else value
     return out
 
 

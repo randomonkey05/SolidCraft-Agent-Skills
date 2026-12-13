@@ -1,6 +1,6 @@
 ---
 name: solidcraft-dfm-review
-description: Use when asked whether a SolidCraft part can be bent, laser-cut, machined or turned, for a design-for-manufacturing review or redesign of sheet-metal or CNC parts, or before ordering a flat pattern (DXF) from SendCutSend: evidence first, one result per feature, no blanket approval.
+description: "Use when asked whether a SolidCraft part can be bent, laser-cut, machined or turned, for a design-for-manufacturing review or redesign of sheet-metal or CNC parts, or before ordering a flat pattern (DXF) from SendCutSend: evidence first, one result per feature, no blanket approval."
 ---
 
 # Design-for-manufacturing review (sheet metal and CNC)
