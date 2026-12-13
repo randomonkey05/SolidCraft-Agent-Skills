@@ -1,6 +1,6 @@
 ---
 name: solidcraft-3d-print-dfm
-description: Use when designing any SolidCraft model meant for FDM 3D printing (written for a Bambu Lab A1 mini): wall, overhang and clearance rules, print-in-place hinges, orientation and pre-export checks.
+description: "Use when designing any SolidCraft model meant for FDM 3D printing (written for a Bambu Lab A1 mini): wall, overhang and clearance rules, print-in-place hinges, orientation and pre-export checks."
 ---
 
 # FDM design-for-print checklist (SolidCraft -> desktop FDM printer)

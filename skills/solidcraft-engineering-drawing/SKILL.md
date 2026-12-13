@@ -1,6 +1,6 @@
 ---
 name: solidcraft-engineering-drawing
-description: Use when asked for an engineering drawing, a dimensioned sheet, a shop drawing or "2D views" of a SolidCraft part: what a manufacturing drawing must contain, how to get views, dimensions and flat patterns out of SolidCraft, the classic SolidWorks A2 sheet template, which placeholder bodies to omit, and a read-back checklist.
+description: "Use when asked for an engineering drawing, a dimensioned sheet, a shop drawing or \"2D views\" of a SolidCraft part: what a manufacturing drawing must contain, how to get views, dimensions and flat patterns out of SolidCraft, the classic SolidWorks A2 sheet template, which placeholder bodies to omit, and a read-back checklist."
 ---
 
 # Engineering drawings from SolidCraft
