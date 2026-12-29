@@ -5,7 +5,7 @@ description: "Use when a SolidCraft part or assembly must be designed from a vag
 
 # Clarify first, then build, then check plausibility
 
-Checked on SolidCraft 0.57 (the commands it names checked against the 0.57 server; the method is version independent).
+Checked on SolidCraft 0.77 (every command it names exists in the 0.77.0 command list; the method is version independent).
 
 A part can build cleanly and still be wrong: units, interfaces or loads were guessed. Too little information costs a rebuild; one round of good questions costs seconds. Facts first, plausibility check at the end, every claim labelled.
 

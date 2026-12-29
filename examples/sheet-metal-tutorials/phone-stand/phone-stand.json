@@ -166,7 +166,13 @@
       "name": "Unfold1",
       "suppressed": false,
       "type": "sheet_unfold",
-      "body": "Suporte"
+      "body": "Suporte",
+      "least_face_piece_order": true,
+      "fixed": [
+        45.0,
+        -40.0,
+        0.0
+      ]
     },
     {
       "id": 4,

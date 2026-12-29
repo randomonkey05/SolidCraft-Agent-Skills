@@ -5,9 +5,9 @@ description: Use when building a new part, enclosure, bracket, plate, flange or 
 
 # SolidCraft modeling
 
-Checked on SolidCraft 0.57 (synced with the official 0.57.0 skill). Spot-checked on 0.77.0 on 2026-12-29: all-edge fillet on a cube, shell beside a bore, shell after a sphere-cylinder fillet, mirror of a mirror, mirror of a pattern, segmented edge flange. The rest was not retested on 0.77.
+Checked on SolidCraft 0.77 (synced with the official 0.77.0 skill; worked example, corner fillets, sketch chamfers, offset, shells, mirrors and patterns re-run on 0.77.0).
 
-> Modified copy of the official 0.57.0 skill (first copied from 0.24.0): notes added, tool names mapped for 0.53-0.57 (table in `reference.md`), text shortened, reference split into a core and `reference/` files read on demand.
+> Modified copy of the official 0.77.0 skill (first copied from 0.24.0): notes added, tool names mapped for 0.53-0.77 (table in `reference.md`), text shortened, reference split into a core and `reference/` files read on demand.
 
 ## Overview
 Work the part out as numbers first. Build in a few large `batch` calls. Check each stage with `measure` against your own values. A clean build: 3-4 build batches, about 10-13 calls with checks. `reference.md` has tool names, plane axes and feature shapes; `reference/` has ids, a worked example, reply sizes, errors and the camera. No need to explore the command catalog.
@@ -21,10 +21,11 @@ Work the part out as numbers first. Build in a few large `batch` calls. Check ea
 4. Write a plan: the parameters; the placement (centre on the origin so patterns and mirrors work from the planes); every feature with the world point of each edge or face pick; the expected volume and bounding box, each hole's size and centre, and the thinnest wall allowed.
 
 ## Build
+- **Pick the tool:** `run_script`, when your list has it, for loops and computed positions (`reference/code-mode.md`); `batch` for a list of steps; `call_command` for one change.
 - **Stages, one batch each:** 1. parameters, sketch, dimensions, finish, first feature. 2. fillets and shell. 3. holes, cuts, patterns.
-- **Failures:** a batch is all-or-nothing. Read `failed.index` and `failed.error`, fix that step only, send the batch again.
+- **Failures:** a batch is all-or-nothing. Read `failed.index` and `failed.error`, fix that step only, send the batch again. `rolled_back: false` means the steps in `applied` are still there: inspect and undo first.
 - **Kept, but failing:** `failing` without `failed` means every step ran and is kept, but a feature now fails (a parameter made a wall too thick, say). Do not resend: fix the feature (`timeline.edit`) or `edit.undo`. A dry run (`dry_run: true`, `rolled_back: true`) kept nothing: do not undo, change the steps.
-- **Expected numbers in the call:** pass `expect` `{volume_mm3, tol, bodies, bbox}` to `batch`. It measures after the last step; a mismatch is an error naming it, design kept as built. Saves a `measure` call per stage.
+- **Expected numbers in the call:** pass `expect` `{volume_mm3, tol, bodies, bbox}` to `batch`. It measures after the last step; a mismatch is an error naming it, design kept as built. Saves a `measure` call per stage. `report: true` lists the bodies each step added, removed or changed: a cut that changed none missed.
 - **Risky steps** go in a batch of their own, so a failure rolls back nothing else: booleans between touching curved faces, anything new to you.
 - **Reply size:** large designs: `"verbose": false` on `batch`.
 - **Sketch ids are predictable,** usable later in the same batch. Each sketch counts each kind from 1 (`l1`, `c1`, `a1`, `p1`). Count what earlier steps of that sketch made: `rectangle.center` makes `l1`-`l6` and `p1`-`p5`. Do not split a batch just to read ids.
@@ -32,6 +33,7 @@ Work the part out as numbers first. Build in a few large `batch` calls. Check ea
 - **Repeats:** `solid.pattern.rectangular` takes expression spacing; `solid.mirror` takes `XY`/`XZ`/`YZ`, a construction plane or `{origin, normal}` (origin may be length expressions, `["half", 0, 0]`). Up to 0.57 a mirror or pattern feature cannot be mirrored or patterned again; on 0.77 it can, up to 8 deep: list the feature it repeats too (`features:["H1","M1"]`), or only its copies are copied.
 - **Cell grids:** `solid.cell_grid` cuts or raises a field of cells (hex, brick, any closed sketch profile): `reference/more-features.md`.
 - **Edge and face picks** snap to the nearest edge or face. An edge pick farther than 5% of the body size is refused (`the nearest edge is 15.000 mm away`). On a large body that limit is wide (about 48 mm on a 949 mm board): compute the exact midpoint (vertical corner edge of a centred box: `[w/2, d/2, h/2]`).
+  - Pick the edge's midpoint, never a corner vertex. A fillet or chamfer reply lists in `picks` the edge taken and its distance from the pick.
   - Picks are plain numbers. A pick resolves once, then follows its edge through parameter changes.
   - A face can be named instead (`faces:["F1:+z"]`, the `face` of `sheet.convert`). `body_topology` lists each face's `name`, a `point` on it (a holed face's centroid is in the hole) and, for a cylinder, `{origin, axis, radius}`.
 - **Profiles:** extrude takes every region; a region inside another is a hole: two concentric circles give a ring, a third circle inside gives a separate disc body. Pass `profiles` to choose.
@@ -45,6 +47,7 @@ Edges meeting at a vertex round with a spherical patch. Radius limit: half the s
 ## Verify
 - **Each stage:** `measure {}` (about 0.9 KB per body; `{"summary":true}` keeps name, volume, bbox, face count, `closed`) or the batch's `expect`. Compare volume, bbox, face count with your numbers. A cut or hole that leaves the volume unchanged missed, even if it reported success. Volume is only the first check: it does not show a hole in the wrong place.
 - **Holes and walls, on every finished part** (`call_command`): `inspect.holes {}` for each hole's diameter, depth, `through` and `center` against the plan; `inspect.thickness {"min":"1.2 mm","places":5}` with the process minimum, sent again until `complete: true`, then `thin_places` must be empty or explained; `inspect.check_body {}` must answer `sound`. How to read them: `solidcraft-checking`, step 8.
+- **Fit, two or more bodies:** `inspect.interference {}` before the final look. `unchecked`, `budget_exceeded` or `truncated` means incomplete, not clear. Declare a wanted overlap with its reason: `exclude_pairs:[["Bush","Housing","press fit"]]`.
 - **Timeline health:** `inspect_design {"measure":false,"sketches":false}` shows each feature's `error` and `warning`.
 - **Parameter test:** `parameters.change`; expect `errors: []`, then `measure`: COM and bbox move by the amounts you computed.
 - **Compare proposals:** `call_command inspect.parameter_variants` tries named value sets without keeping them: `reference/measure-and-errors.md`.

@@ -5,9 +5,9 @@ description: "Use when changing, fixing or extending an existing SolidCraft desi
 
 # SolidCraft editing
 
-Checked on SolidCraft 0.57 (synced with the official 0.57.0 skill; notes marked "0.29.0" were not retested).
+Checked on SolidCraft 0.77 (synced with the official 0.77.0 skill; every command it names exists in the 0.77.0 command list; notes marked "0.29.0" were not retested).
 
-> Modified copy: based on the SolidCraft 0.57.0 skill (first copied from 0.24.0), with notes added by SolidCraft-Agent-Skills and the MCP tool names updated for SolidCraft 0.53-0.57 (see the tool table in `solidcraft-modeling/reference.md`).
+> Modified copy: based on the SolidCraft 0.77.0 skill (first copied from 0.24.0), with notes added by SolidCraft-Agent-Skills and the MCP tool names updated for SolidCraft 0.53-0.77 (see the tool table in `solidcraft-modeling/reference.md`).
 
 ## Overview
 Edit an existing design through its parameters instead of rebuilding it. Every sketch dimension and feature input is already a parameter (`d1`, `d2`, ...), so most edits are a `parameters.change` each, sent together in one batch. Map the design with a few compact calls rather than walking the timeline one feature at a time. For command shapes and traps, in SolidCraft's own chat or any MCP client, call `skill_reference {"skill":"solidcraft-modeling"}`. Elsewhere, use `reference.md` from the `solidcraft-modeling` skill.
@@ -33,16 +33,16 @@ Inspect one feature of each kind, not every copy.
   - **Several changes:** one `batch`; add `coalesce_parameters: true` to rebuild once for a run of consecutive parameter edits (one undo step).
 - **A user parameter:** `parameters.change` (or `parameters.add` for a new one). Every expression that uses it follows.
 - **Structure:** `timeline.edit {"feature":..., "set":{...}}`, with the field shapes `timeline.inspect` shows (`params` instead of `set` is refused: "`set` must be an object of fields", 0.57).
-  After `timeline.edit`, `timeline.suppress`, or `sketch.finish`, check the reply for `failing`. Each entry names a feature that previously built and gives its rebuild error.
+  After `timeline.edit`, `timeline.suppress`, or `sketch.finish`, check the reply for `failing`. Each entry names a feature that previously built and gives its rebuild error. Read `warnings` too (0.77): a wall that now floats free shows only there.
 - **A new feature** goes at the end of the timeline. To place it earlier:
-  1. `timeline.roll_to {"position":N}`. A position is safer than a name, since a sketch and a feature can share one.
+  1. `timeline.roll_to {"position":N}`. A position is safer than a name: one shared by a sketch and a feature is refused as ambiguous on 0.77.
   2. Add the feature.
   3. `timeline.roll_to {}` to return to the end.
 
   Everything after the insert recomputes, and a feature that worked can now fail. Seen: a corner fillet after an inserted chamfer.
   - Seen on 0.29.0: a cut failed with "boolean Cut: the operation failed: no result" once a joined plate was inserted before it, because a vertex of the plate and the edge where a chamfer begins fell exactly on the cut tool's wall and top face. Distances up to 19.9 mm worked, 20 mm or more failed. Moving the cut sketch 0.002 mm (`sketch.move {entities,translate:[0,-0.002]}`) made it pass, with a volume change far below tolerance. Tell the user about such a nudge.
 - **Adding a fillet to an edited design:** an earlier fillet moves the edges next to it, so an old pick lands on the wrong edge. On 0.57 an old midpoint snapped to the new fillet's tangent edge and was refused: "the edge at (295.000, 220.000, 40.000) is smooth: its faces meet tangentially, so there is nothing to round" (300 x 40 x 40 bar, R5 on the end edge, then the same pick again). On 0.29.0 the same mistake gave "no edge at [x,y,z]: nearest edge is N mm away". Re-pick from `body_topology` (edge `mid`) after every fillet or chamfer. Several edges meeting at one vertex can go in one call or one by one; the result is the same.
-- **Risky or multi-step edits:** take `edit.checkpoint` in its own call first. `edit.restore_checkpoint {checkpoint}` goes back exactly. Restoring uses the checkpoint up (and any later ones): take a new one to go back again. Only the last 16 are kept. A `batch` rolls itself back; separate `call_command` calls do not.
+- **Risky or multi-step edits:** take `edit.checkpoint` in its own call first. `edit.restore_checkpoint {checkpoint}` goes back exactly. Restoring uses the checkpoint up (and any later ones): take a new one to go back again, or pass `keep: true`. Only the last 16 are kept. A `batch` rolls itself back; separate `call_command` calls do not.
 - **Deleting:** `timeline.dependents {feature}` first. It lists what is deleted with it and what would fail.
 - **Ambiguous wording:** "2 mm higher" on a value written as `wall + 6` can be relative (`wall + 8`) or absolute.
   - Keep the design's intent, which is the relative reading.
@@ -62,7 +62,7 @@ Sketches drawn with `sketch.line` or `sketch.rectangle` come out at dof 4 to 16 
 
 
 ## Verify
-1. **Predict, then measure once.** Send the independent changes in one batch, predict the total volume change, then run `measure` once.
+1. **Predict, then check.** Say what each change should do (this hole 8 mm instead of 6, the box 20 mm longer), send the independent changes in one batch with `report: true`, and compare. Volume is one check, not the only one: confirm holes with `inspect.holes`.
    - A move does not change the volume. To confirm a moved sketch, read its points' world coordinates with `sketch.inspect`. You can also predict the COM shift, `Δcom = V_moved · Δz / V_body`, but only when nothing else in that batch changes the volume.
    - If it matches to about 0.01%, you are done.
    - If not, restore the checkpoint, take a new one, then apply the changes one at a time, measuring after each.
@@ -72,14 +72,14 @@ Sketches drawn with `sketch.line` or `sketch.rectangle` come out at dof 4 to 16 
 4. **Still parametric:** if the user wants it kept parametric, change one driving size, `measure`, then set it back.
 
 ## When something is already broken
-- **A feature has an `error` after opening:** read it with `timeline.inspect`, fix the input or definition, and recompute.
+- **A feature has an `error` after opening:** read it with `timeline.inspect`, fix the input or definition, and recompute. Sheet-metal cuts that fail or vanish on 0.77 in an older design: `solidcraft-sheet-metal` section 8 (`fixed` on the unfold).
 - **The app crashed:**
   - `diagnostics.crash_reports` lists the reports, and `diagnostics.crash_report {id}` gives the command that crashed.
   - `call_command doc.recovery_list` and then `doc.recover {id}` reopen the autosaved design.
   - Never retry the crashing command unchanged.
 
 ## Save
-`file.save_as {"path":"...-v2.sc"}` writes a copy. `file.save {}` overwrites the opened file; do that only when the user asked for it.
+`file.save_as {"path":"...-v2.sc"}` writes a copy and replaces any file already at that path: pick a new name. `file.save {}` overwrites the opened file; do that only when the user asked for it.
 
 **File format and older versions.** Designs are saved as `.sc` (a ZIP container; `format: "json"` writes plain JSON); `.solidcraft` files from earlier releases still open. The native format changes between releases (0.29.0 saved `solidcraft/46`, which 0.28 and earlier cannot open), so a design saved by a newer release may not open in an older one. Keep the original and save the upgraded design as a new name such as `-v2`; a STEP export keeps solids but not sketches or feature history.
 

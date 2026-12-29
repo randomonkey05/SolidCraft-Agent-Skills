@@ -23,6 +23,8 @@ Two models of the same laser-cut flat-pack enclosure (the das_POD CD-ROM Player 
 - The tabs are unfolded, cut with a round tip, bend slits and an M3 hole, then refolded. They sit exactly where the screws go. This is the **ear-tab-at-screw-location** pattern from the skill.
 - Placeholders for the drive, two boards, jacks, a switch, feet, standoffs and 18 M3 screws are components with instances.
 
+**Updated for SolidCraft 0.77 (December 2026).** The bend slits in both designs (140 in v1, 43 in v2) were drawn with sides rounded to 4 decimals, about 0.00003 mm off the bend lines, which 0.77 refuses. They are now 2 % larger, and both designs rebuild without errors. Sheet volumes are within 0.7 % of the 3MF meshes, which were not re-exported.
+
 ## Part names in v1 are in Portuguese
 
 | v1 name | Meaning |

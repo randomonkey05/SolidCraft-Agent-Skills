@@ -5,7 +5,7 @@ description: "Use before telling the user that a SolidCraft model, export or dra
 
 # Delivery gate
 
-Checked on SolidCraft 0.57 (the commands it names checked against the 0.57 server; the checks are version independent).
+Checked on SolidCraft 0.77 (every command it names exists in the 0.77.0 command list; the checks are version independent).
 
 An export that succeeded only proves a file was written. Check the final files, not the working design, before saying "done".
 

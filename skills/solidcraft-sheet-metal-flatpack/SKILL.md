@@ -5,7 +5,7 @@ description: "Use when modelling flat-pack sheet-metal enclosures in SolidCraft 
 
 # SolidCraft flat-pack sheet metal (extends solidcraft-sheet-metal)
 
-Checked on SolidCraft 0.57 (commands checked against the 0.57 server and `sheet.perforate cut:"model"` retested; the CD-ROM build and the hole budget are from 0.24-0.30).
+Checked on SolidCraft 0.77 (both CD-ROM example designs rebuild on 0.77.0 without errors after the slit fix in section 3; slit margins and hole counts measured on 0.77.0).
 
 Load `solidcraft-sheet-metal` first for base commands. This skill adds the flat-pack method from a CD-ROM player enclosure (das_POD CD-ROM Player 01, second version of the model). Several screenshots from different views. Files and names: `solidcraft-delivery-gate`.
 
@@ -26,7 +26,7 @@ Constants: t 1.5, R 1, K 0.4, BA 2.5133, outer setback 2.5, outer mould corner a
 1. Base flange from the full outline (relief notches at the lip corners).
 2. Main folds first, from the fixed side outward (near to far). A fold whose moving side already has a bend is refused (`fold through a flange's bend`). `sheet.fold` is a half-plane fold: it bends everything beyond the line.
 3. Edge flanges for lips and ears (height 30, 90 deg, `height_from` outer, `position` inside). Default direction: the sheet's BOTTOM-face normal; `flip:true` for the opposite; verify with the bbox. Overlapping lips at a corner give `sew: ambiguous edge contact`: notch the base outline.
-4. Anything crossing bends or non-parallel panels: `sheet.unfold`, cut sketches in flat coordinates (plane at z = zoff-1, extrude through t), `sheet.refold`. Cuts on folded bends are refused.
+4. Anything crossing bends or non-parallel panels: `sheet.unfold`, cut sketches in flat coordinates (plane at z = zoff-1, extrude through t), `sheet.refold`. Pass `fixed:[x,y,z]` on the main panel to `sheet.unfold`: 0.77 holds the largest panel by default, older releases the first. Cuts on folded bends were refused up to 0.57.
 5. The fold line lies on a flat face; the bend zone is free of outline corners. On later folds the bottom-face offset from neutral is 0.9 if the previous bend was "+" and 0.6 if flipped.
 6. Place sheets with `component.from_bodies` plus `occurrence.move`. In the reference build the world-space matrix of `occurrence.move` COMPOSED with the current transform instead of replacing it: test once and measure before trusting absolute positions. Colours: Aluminum - Satin for plates, Aluminum - Anodized Black for side plates.
 
@@ -34,10 +34,11 @@ Constants: t 1.5, R 1, K 0.4, BA 2.5133, outer setback 2.5, outer mould corner a
 - Tab: about 34 long x 21 wide, fully round tip R10 (R10.5 in the CD-ROM model), hole 2.5-3.2 mm about 20 from the edge (M3 plus nut in the CD-ROM model).
 - Flanges full length, unfold, cut the gap between ears with the round tip radius plus two bend slits (slot width = BA, e.g. 2.5133; slot centre-to-centre about 3.8 long; pitch about 9) plus the hole, refold.
 - Bend-line slots are real cuts in the unfolded state (sketch on XY, extrude = t). Slot corner radius >= 0.2-0.5, bridge about 1-1.5 t, slot width about 1.2-1.5 t for hand bending (see [`references/flat-pack-dfm-and-bend-formulas.md`](references/flat-pack-dfm-and-bend-formulas.md)). Perforated bend lines run only part of the width (about 14 mm uncut at each end).
+- **Slit sides against the bend lines (0.77).** The bend zone starts and ends at exact values (`bend_zones` in `sheet.flat_pattern`: 75 to 77.513274). A slit side rounded to 77.5133, or anything about 0.0001 mm off, is refused: `sew: ambiguous edge contact`, `sew: bodies touch only along an edge` or `a cut leaves a piece of bend N joined to neither of its panels`. Exactly on the line builds; so does 0.001 mm or more past or short of it. Rule: make slits at least 0.02 mm wider than BA on each side. Both CD-ROM examples (43 and 140 slits) failed on 0.77 with sides rounded to 4 decimals and rebuild cleanly with slits 2 % larger.
 - Do NOT rely on slits alone: add tabs and slots that lock at the final angle.
 
 ## 4. Perforation and vents
-- Cut real holes: on 0.24-0.30 `sheet.perforate` did not cut the B-rep; on 0.57 `sheet.perforate {..., cut:"model"}` does (flat panels clear of bends only; not yet tried at flat-pack hole counts). Budget on 0.24-0.30: about 700 holes per sheet (flat plus folded cuts). Beyond it: `flat geometry exceeds the bounded processing budget` or `planar boolean sampled geometry exceeds its budget`. Chunk into <= about 480 holes per extrude. The last 224 failed after 476 plus 224. Accept a partial pattern and state it, or use a larger pitch.
+- Cut real holes: on 0.24-0.30 `sheet.perforate` did not cut the B-rep; on 0.57 `sheet.perforate {..., cut:"model"}` does (flat panels clear of bends only). On 0.77 a pattern of about 1 200 dia 3 holes in one 300 x 200 sheet built in 18 s and 300 in 4 s (headless). Budget on 0.24-0.30: about 700 holes per sheet (flat plus folded cuts). Beyond it: `flat geometry exceeds the bounded processing budget` or `planar boolean sampled geometry exceeds its budget`. Chunk into <= about 480 holes per extrude. The last 224 failed after 476 plus 224. Accept a partial pattern and state it, or use a larger pitch.
 - One sketch with all circles or slots, one extrude per chunk. Cut planes start 1 mm outside the sheet.
 
 ## 5. Related skills (fill gaps, do not duplicate)

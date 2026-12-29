@@ -5,7 +5,7 @@ description: "Use when a SolidCraft model must be built from a drawing, PDF, tut
 
 # Reading drawings, PDFs, videos and transcripts for SolidCraft
 
-Checked on SolidCraft 0.57 (the SolidCraft notes below retested; the reading method is version independent).
+Checked on SolidCraft 0.77 (every command it names exists in the 0.77.0 command list; the reading method is version independent).
 
 Use with `solidcraft-modeling` (commands), `solidcraft-tutorial-recipes` (validated recipes and traps) and `solidcraft-sweep-and-boolean-hangs`.
 

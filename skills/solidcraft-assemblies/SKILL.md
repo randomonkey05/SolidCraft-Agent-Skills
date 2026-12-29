@@ -5,7 +5,7 @@ description: "Use when building multi-part assemblies in SolidCraft, static or m
 
 # SolidCraft assemblies: repeatability first, no collisions in motion
 
-Checked on SolidCraft 0.57 (the commands it names checked against the 0.57 server; the method is version independent).
+Checked on SolidCraft 0.77 (every command it names exists in the 0.77.0 command list; the method is version independent).
 
 Any assembly, static (enclosures, frames, fixtures) or moving (linkages, suspensions, legs, arms). Goal: easy to edit later. Change one body, every instance follows.
 

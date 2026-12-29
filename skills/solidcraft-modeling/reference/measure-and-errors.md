@@ -30,7 +30,7 @@ Part of the `solidcraft-modeling` reference, split out of `reference.md` to be r
 | `... is not available right now: no sketch is being edited` | Run `sketch.create` or `sketch.edit {sketch}` first, or name the sketch in the command's `sketch` parameter. |
 | `<Sketch> is a sketch, which a mirror or pattern cannot copy` | Pick the features built from the sketch (its extrude), or mirror or pattern the curves inside the sketch with `sketch.mirror` or `sketch.pattern.*`. |
 | `unknown sketch entity 'p1'` | Use the ids from `created`. A circle's centre is `c1.center`. |
-| `the corner must join exactly two lines` | It is a `rectangle.center` corner. Use the `{a, b}` form. |
+| `the corner must join exactly two lines` | Up to 0.57: a `rectangle.center` corner. On 0.77: more than two drawn lines meet there. Use the `{a, b}` form. |
 | `` `cs_diameter` must be a number or an expression `` | Countersinks need `cs_diameter` and `cs_angle`, even with `clearance`. |
 | `unsupported dimension role for this creator` | Check the roles table in `reference/sketch.md`. |
 | `<Feature> cannot be patterned or mirrored yet` | Common up to 0.57; on 0.77 mirrors and patterns can be repeated up to 8 deep. Pattern the original feature, for example one 2x2 rectangular pattern. |
