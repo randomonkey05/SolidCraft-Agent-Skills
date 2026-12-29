@@ -1,5 +1,5 @@
 ---
-name: solidcraft-robust-build-order
+name: "solidcraft-robust-build-order"
 description: "Use when modeling any part in SolidCraft (not only timed tests): reliable build order, boolean and fillet traps, verification against analytic values, and parametric configuration generators."
 ---
 
@@ -17,7 +17,7 @@ Since the solidcore kernel (0.40) and fixes up to 0.53 (spot-checked on 0.57, wh
 2. Second profile (other plane) extruded with operation `intersect` on the base. Intersect before other cuts is still the simplest order; intersecting late, check the volume.
 3. Bores and holes: `solid.cylinder` cuts with explicit base, axis and targets (then a circular or linear pattern of the cut), or a sketch-circle extrude cut.
 4. Pockets and cavities: sketch a polygon, extrude it as a separate "Cutter" body, trim it with `solid.box` or cylinders (targets `[Cutter]`). A cut through the middle splits it into `Cutter` and `Cutter (1)`. Finish with `solid.combine` cut using ALL tool bodies.
-5. Fillets and chamfers: simple prismatic body, right after base and holes (3a). Complex body (sphere, loft, sweep, draft, cavity): last, or before the complex feature is added (3b).
+5. Fillets and chamfers: on a simple prismatic body, right after the base and before the holes (3a); fillets on hole edges come after the holes. Complex body (sphere, loft, sweep, draft, cavity): last, or before the complex feature is added (3b).
 
 Fewest features and bodies possible. Fillets work best on one simple body; the kernel computes less.
 
@@ -30,7 +30,7 @@ Fewest features and bodies possible. Fillets work best on one simple body; the k
 ## 3. Fillets and chamfers: two regimes
 ### 3a. Simple prismatic body
 A profile extruded, straight edges parallel to the extrusion, only planar neighbours. Validated on a tutorial hook (12 corner edges, 15 mm thick): R4 on 3 edges 0.4 s, R2 on 9 edges 1 s, chamfer loops 1 s; volume within 0.001 % of analytic. Corner correction: area change = +/- r^2 (tan(d/2) - d/2), d = deflection angle = 180 - interior angle; negative for convex corners, positive for concave corners or holes.
-- Fillets right after base extrude and simple holes, before any complicating feature.
+- Fillets right after the base extrude, before the holes and any complicating feature. Fillets on hole edges come after the holes.
 - Group by radius: ONE `solid.fillet` call per radius with all its edges (a point on each edge at mid-thickness), largest radius first.
 - Chamfers after fillets. One pick per face outline loop: the tangent chain takes the whole loop, through fillet arcs too. Hole-edge chamfers in a separate call.
 - Still `file.save` a checkpoint before the first fillet and `measure` after each call (cylinder-face count, volume).

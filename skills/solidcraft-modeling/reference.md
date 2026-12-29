@@ -6,11 +6,11 @@ Command shapes a part build needs, so `find_commands` is rarely needed. The work
 - Angles in expressions take units: `"30 deg"`.
 - Any numeric field takes an expression naming parameters: `"w/2 - wall - 6"`.
 
-## MCP tools in SolidCraft 0.53-0.57 (bridged to the app)
+## MCP tools in SolidCraft 0.53-0.77 (bridged to the app)
 
-Eight tools: `batch`, `call_command`, `find_commands`, `measure`, `body_topology`, `inspect_design`, `pending`, `skill_reference`. Everything else is a command id: `call_command {"id", "params"}` or a `batch` step. Older notes and the bundled skills may name removed tools:
+0.53-0.57: eight tools (`batch`, `call_command`, `find_commands`, `measure`, `body_topology`, `inspect_design`, `pending`, `skill_reference`). 0.77: the same eight plus `run_script` (many computed steps), `screenshot` (pictures) and `conjure_mode`. Use the ones your tool list shows: on 2026-12-29 a chat linked through the Claude desktop app saw only the eight, with the app on 0.77.0. Everything else is a command id: `call_command {"id", "params"}` or a `batch` step. Older notes and the bundled skills may name removed tools:
 
-| Old tool | 0.53-0.57 |
+| Old tool | When it is not in your tool list |
 |---|---|
 | `execute {command, params}` | `call_command {id, params}` |
 | `list_commands`, `describe_command` | `find_commands {query, detail?}` |
@@ -57,7 +57,7 @@ Short form. Full rows (extrude `to`/`from`, hole types and heads, pattern distan
 | `solid.hole` | `position:[x,y,z]` on a face (numbers or length expressions such as `["40", "width/2", "t"]`, which the hole follows) + `diameter`, or `sketch` (+ `points`) | `clearance:"M3"`. `depth` defaults to through all, measured from the snapped entry face. `type`: simple/drilled/counterbore/countersink; `head:"ISO 4762"` sizes a counterbore from `clearance`. `references: [{edge:[x,y,z], distance}]` (up to two straight edges) ties the centre to the part. |
 | `solid.pattern.rectangular` | `features` or `bodies`, `dir1`, `count1`, `spacing1` (+ `dir2`, `count2`, `spacing2`) | Spacing and extent take expressions and follow parameters. `skip`, `skip_members` omit copies. |
 | `solid.pattern.circular` | `features` or `bodies`, `axis` (`"Z"`, `{origin, dir}`, or `{face: [x,y,z]}` / `{edge: [x,y,z]}` on a cylinder), `count` | `angle` default 360 deg. A full pattern keeps the COM on the axis: check its radius with a top-view picture. |
-| `solid.mirror` | `features:[names]` or `bodies:[names]`, `plane` (`XY`/`XZ`/`YZ`, a construction plane, or `{origin, normal}`) | Follows parameters. A mirror or pattern feature cannot go in `features` of another; `bodies` can mirror the body it made. New body name: read `created_bodies`; rename with `body.rename`. `features` copies only the listed features (a later cut is left out); `bodies` copies the finished body. `combine:true` joins an overlapping mirror. |
+| `solid.mirror` | `features:[names]` or `bodies:[names]`, `plane` (`XY`/`XZ`/`YZ`, a construction plane, or `{origin, normal}`) | Follows parameters. Up to 0.57 a mirror or pattern feature cannot go in `features` of another; on 0.77 it can, up to 8 deep, listed with the feature it repeats. `bodies` can mirror the body it made. New body name: read `created_bodies`; rename with `body.rename`. `features` copies only the listed features (a later cut is left out); `bodies` copies the finished body. `combine:true` joins an overlapping mirror. |
 
 - **Names:** name every feature (`"name":"Standoff"`), unique across sketches and features. `timeline.roll_to {"feature":"Plate"}` takes the first match, which can be the sketch.
 - **Counts as parameters:** `parameters.add {"name":"n","expression":"6","unit":""}` makes a unitless parameter; `"count":"n"` uses it.

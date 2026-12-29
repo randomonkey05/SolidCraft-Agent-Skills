@@ -10,7 +10,7 @@ Checked on SolidCraft 0.57 (the commands it names checked against the 0.57 serve
 Any assembly, static (enclosures, frames, fixtures) or moving (linkages, suspensions, legs, arms). Goal: easy to edit later. Change one body, every instance follows.
 
 ## 0. Housekeeping
-- One folder per model, all its files inside. Changes: same folder, new name (`model_v2`); never overwrite earlier versions. Setup restricts where the app saves? Create the folder first.
+- Files and names: `solidcraft-delivery-gate`. Setup restricts where the app saves? Create the folder first.
 - Always deliver a screenshot; moving assemblies also one in a non-home pose.
 - Reply in the user's language.
 

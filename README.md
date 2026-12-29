@@ -1,6 +1,6 @@
 # SolidCraft-Agent-Skills
 
-**Version 0.57.** The version number follows the SolidCraft release these skills were last checked against (first written for 0.24). The four official skills are synced with SolidCraft 0.57.0, and every skill was retested or checked on 0.57; the workaround skills were retested on 0.53 (solidcore kernel) and spot-checked on 0.57: most workarounds are no longer needed, see `solidcraft-speed-modeling-lessons` section 0. The MCP tool names follow the 0.53-0.57 server (table in `solidcraft-modeling/reference.md`). This is an early, evolving collection, not a finished one. Expect gaps, and expect failures on complex geometry (see the lessons below).
+**Version 0.57.** The version number follows the SolidCraft release these skills were last checked against (first written for 0.24). The four official skills are synced with SolidCraft 0.57.0, and every skill was retested or checked on 0.57; the workaround skills were retested on 0.53 (solidcore kernel) and spot-checked on 0.57: most workarounds are no longer needed, see `solidcraft-speed-modeling-lessons` section 0. A few modeling rules were also spot-checked on 0.77.0 (list in `solidcraft-modeling`); the rest was not retested there. The MCP tool names follow the 0.53-0.77 server (table in `solidcraft-modeling/reference.md`). This is an early, evolving collection, not a finished one. Expect gaps, and expect failures on complex geometry (see the lessons below).
 
 Skills for AI agents (Claude and others that read the [Agent Skills](https://agentskills.io) format) that model in [SolidCraft](https://github.com/tangency-labs/solidcraft) through its MCP server. The repository is updated from time to time. For now the focus is on working around the limitations that come with SolidCraft still being in beta: crashes, app hangs, silently wrong booleans, fillets that fail. Almost every feature is covered by one of these skills.
 
@@ -34,7 +34,7 @@ Contributions are welcome. Found a failure or a workaround? [Open a "New lesson"
 | [`solidcraft-hole-fastener-rules`](skills/solidcraft-hole-fastener-rules/SKILL.md) | Use when a SolidCraft part needs screw holes, tapped holes, counterbores, slots, pockets or spur gears and you need starting values: clearance and tap-drill sizes, hole edge distance, web and wall minimums by process, and spur gear formulas. Reference data for the requirements, sanity and delivery checks; confirm per process before relying on it. | 0.57 | adapted from solidworks-automation-skill (MIT) |
 <!-- skills-table:end -->
 
-The Origin column says where each skill comes from: the official ones are copied from SolidCraft (synced with 0.57.0) with the MCP tool names updated for the 0.53-0.57 server, the adapted ones are rewritten from MIT-licensed projects, and the rest are original to this repository. Sources, commits and licences are in [NOTICE](NOTICE).
+The Origin column says where each skill comes from: the official ones are copied from SolidCraft (synced with 0.57.0) with the MCP tool names updated for the 0.53-0.77 server, the adapted ones are rewritten from MIT-licensed projects, and the rest are original to this repository. Sources, commits and licences are in [NOTICE](NOTICE).
 
 ## Example: a dog-leg mechanism, before and after
 

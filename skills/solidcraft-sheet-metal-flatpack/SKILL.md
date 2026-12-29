@@ -1,19 +1,19 @@
 ---
-name: solidcraft-sheet-metal-flatpack
-description: Use when modelling flat-pack sheet-metal enclosures in SolidCraft (laser-cut plates with ear tabs, bend slits, perforation, side plates), from real flat patterns, videos or photos, for example a CD-ROM player enclosure.
+name: "solidcraft-sheet-metal-flatpack"
+description: "Use when modelling flat-pack sheet-metal enclosures in SolidCraft (laser-cut plates with ear tabs, bend slits, perforation, side plates), from real flat patterns, videos or photos, for example a CD-ROM player enclosure."
 ---
 
 # SolidCraft flat-pack sheet metal (extends solidcraft-sheet-metal)
 
 Checked on SolidCraft 0.57 (commands checked against the 0.57 server and `sheet.perforate cut:"model"` retested; the CD-ROM build and the hole budget are from 0.24-0.30).
 
-Load `solidcraft-sheet-metal` first for base commands. This skill adds the flat-pack method from a CD-ROM player enclosure (das_POD CD-ROM Player 01, second version of the model). Several screenshots from different views; one folder per model; changes named `_v2`.
+Load `solidcraft-sheet-metal` first for base commands. This skill adds the flat-pack method from a CD-ROM player enclosure (das_POD CD-ROM Player 01, second version of the model). Several screenshots from different views. Files and names: `solidcraft-delivery-gate`.
 
 Background in `references/`:
 - [`references/flat-pack-dfm-and-bend-formulas.md`](references/flat-pack-dfm-and-bend-formulas.md): slit, bridge and tab rules, bend formulas, K-factors.
 - [`references/cdrom-player-das-pod-analysis.md`](references/cdrom-player-das-pod-analysis.md): architecture and dimensions from the maker's assembly video, and what the reference build did.
 - [`references/assembly-checks-and-report.md`](references/assembly-checks-and-report.md): placing fasteners and plates, interference runs, clashes, cleanup, exports, simplifications to declare. Read when the sheets are built.
-- [`examples/cdrom-player-flatpack/`](../../examples/cdrom-player-flatpack/README.md): the two CD-ROM models (3MF and design files). v1 folds tall walls from the base; v2 uses large folded panels with round ear tabs at the screws.
+- [`examples/cdrom-player-flatpack/`](https://github.com/randomonkey05/SolidCraft-Agent-Skills/tree/main/examples/cdrom-player-flatpack): the two CD-ROM models (3MF and design files). v1 folds tall walls from the base; v2 uses large folded panels with round ear tabs at the screws.
 
 ## 1. Read the architecture first
 - A flat pack is a few flat sheets: 2 main plates joined by a perforated or slit bend line, 2 separate side plates, hardware. Side plates are NOT folded from the base. Check real flat patterns or photos first: the first CD-ROM model was wrong because the walls were assumed, not read.

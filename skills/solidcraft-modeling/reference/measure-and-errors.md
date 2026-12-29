@@ -33,7 +33,7 @@ Part of the `solidcraft-modeling` reference, split out of `reference.md` to be r
 | `the corner must join exactly two lines` | It is a `rectangle.center` corner. Use the `{a, b}` form. |
 | `` `cs_diameter` must be a number or an expression `` | Countersinks need `cs_diameter` and `cs_angle`, even with `clearance`. |
 | `unsupported dimension role for this creator` | Check the roles table in `reference/sketch.md`. |
-| `<Feature> cannot be patterned or mirrored yet` | Pattern the original feature, for example one 2x2 rectangular pattern. |
+| `<Feature> cannot be patterned or mirrored yet` | Common up to 0.57; on 0.77 mirrors and patterns can be repeated up to 8 deep. Pattern the original feature, for example one 2x2 rectangular pattern. |
 | `an edge is a point [x,y,z], {point} or {body, index}` | An edge pick contained an expression. Use plain numbers. |
 | `boolean Cut: the operation failed ... planar faces only` | See "Primitive booleans" under Features in `reference.md`. |
 

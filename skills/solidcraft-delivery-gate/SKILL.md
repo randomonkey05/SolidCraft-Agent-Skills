@@ -11,6 +11,10 @@ An export that succeeded only proves a file was written. Check the final files, 
 
 (Idea source: the final-verification, artifact-inspection and evidence-ledger gates of capwitf/mechanical-cad-skills, MIT. Rewritten for SolidCraft; no text copied.)
 
+## Files and names
+- One folder per model, all its files inside: the design (`.sc`), `.3mf`, `.stl`, a preview image, plus any drawing or DXF asked for.
+- Changes: same folder, new name (`model_v2`). Never overwrite an earlier version.
+
 ## Checks on the final files
 
 | Check | How |

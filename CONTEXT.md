@@ -13,6 +13,7 @@ Product (each change): a commit or pull request; at release, one zip per skill i
 4. **Generate and check.** Run from the repo root:
    - `python scripts/readme_table.py` (rewrites the README skills table and the skill list in the issue form; never edit those by hand)
    - `python skills/solidcraft-index/scripts/check_router.py` (router vs real skills; warns on big routes and old stamps)
+   - `python scripts/check_frontmatter.py` (frontmatter is strict YAML; needs PyYAML)
    - `python scripts/links.py` (every relative link resolves)
    - after shortening a skill: `python scripts/payload_diff.py OLD.md NEW.md` (no payload lost)
 5. **Release.** Merge to `main`, then push a tag such as `v0.53.1`: CI builds the zips with `python scripts/build_zips.py` and attaches them to a GitHub release.

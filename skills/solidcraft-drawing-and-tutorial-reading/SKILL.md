@@ -1,5 +1,5 @@
 ---
-name: solidcraft-drawing-and-tutorial-reading
+name: "solidcraft-drawing-and-tutorial-reading"
 description: "Use when a SolidCraft model must be built from a drawing, PDF, tutorial video or transcript: extract the geometry, plan numerically, build with checkpoints and verify with measure."
 ---
 
@@ -33,7 +33,7 @@ Use with `solidcraft-modeling` (commands), `solidcraft-tutorial-recipes` (valida
 ## 4. Verify and deliver
 - `measure` volume, mass and bounding box against the plan; isometric picture (`view.isometric`, then `render.start {}` and `render.export {path, job}`; underside too if relevant). Fix problems before reporting.
 - Timed tests: note the time at file creation and final save. Report time, feature count (sketches counted separately), crashes or restarts, missing items and assumptions in a notes file next to the model.
-- Delivery convention: one folder per model with the design file, `.3mf`, `.stl` and a preview image. New versions in the same folder under a new name (`_v2`). Flag checkpoint files.
+- Files and names: `solidcraft-delivery-gate`. Flag checkpoint files.
 
 ## 5. Tutorial builds versus timed tests
 - Tutorial authors build step by step, pick whole regions, create a new body first, use one to three booleans. Blind builds for timed tests use many cuts and intersects: that is where hangs and wrong volumes come from. Copy the tutorial habit: new body first, few booleans, parameters for key distances.

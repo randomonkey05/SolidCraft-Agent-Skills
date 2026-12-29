@@ -1,6 +1,6 @@
 ---
-name: solidcraft-mechanisms
-description: Use when building, driving or animating an assembly or mechanism in SolidCraft through its MCP server - components, grounding, joints and joint origins, rigid groups, motion links, closed loops such as an actuator on a hinged panel or a linkage, contact sets, motion studies, degrees of freedom - or when a drive moves nothing, stops early or a part jumps when it is joined. To model the parts themselves, use solidcraft-modeling.
+name: "solidcraft-mechanisms"
+description: "Use when building, driving or animating an assembly or mechanism in SolidCraft through its MCP server - components, grounding, joints and joint origins, rigid groups, motion links, closed loops such as an actuator on a hinged panel or a linkage, contact sets, motion studies, degrees of freedom - or when a drive moves nothing, stops early or a part jumps when it is joined. To model the parts themselves, use solidcraft-modeling."
 ---
 
 # SolidCraft mechanisms
@@ -12,7 +12,7 @@ Checked on SolidCraft 0.57 (synced with the official 0.57.0 skill; a revolute jo
 ## Overview
 An assembly is components placed by joints. Work the mechanism out as world points and axes first: every pin, slide and hinge, the parts it joins, the value expected at each pose. Give every joint origin by those coordinates; check each step against your own number. A drive that reports success can still have moved nothing. `reference.md`: origins, types, command shapes. `reference/`: gears and cams, motion studies, worked example, traps, reply sizes, animation, linked subassemblies. Parts themselves: `solidcraft-modeling`.
 
-Written against SolidCraft `main` after 0.11.1: closed-loop dof are counted, motion links carry through chains made in any order, drives answer in degrees with `moved` (and a `reason` when nothing could move).
+Closed-loop dof are counted, motion links carry through chains made in any order, drives answer in degrees with `moved` (and a `reason` when nothing could move).
 
 ## Before the first call
 1. Read `reference.md` next to this file. In SolidCraft's own chat call `skill_reference {"skill":"solidcraft-mechanisms"}` instead. Not both: the built-in copy may name tools removed in 0.53 (map with the tool table in `solidcraft-modeling/reference.md`).

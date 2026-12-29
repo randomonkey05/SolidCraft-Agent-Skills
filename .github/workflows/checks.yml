@@ -19,6 +19,10 @@ jobs:
           python-version: "3.12"
       - name: Router tables match the skills
         run: python skills/solidcraft-index/scripts/check_router.py
+      - name: Skill frontmatter is strict YAML
+        run: |
+          pip install --quiet pyyaml
+          python scripts/check_frontmatter.py
       - name: README skills table is generated
         run: python scripts/readme_table.py --check
       - name: Every relative link resolves
