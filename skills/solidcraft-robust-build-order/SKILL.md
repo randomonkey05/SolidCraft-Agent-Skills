@@ -5,11 +5,11 @@ description: "Use when modeling any part in SolidCraft (not only timed tests): r
 
 # SolidCraft: robust general modeling workflow
 
-Checked on SolidCraft 0.57 (section 0).
+Checked on SolidCraft 0.77 (section 0; the coplanar, fillet, shell, sweep and draft cases re-run on 0.77.0).
 
 Lessons validated on tapered and pocketed arm parts from timed tests and on a tutorial hook. Apply to any part, timed or not.
 
-## 0. SolidCraft 0.53 and 0.57 note
+## 0. SolidCraft 0.53 to 0.77 note
 Since the solidcore kernel (0.40) and fixes up to 0.53 (spot-checked on 0.57, where native drafts beside a loft also work), these are NO LONGER needed: lengthening parts to avoid coplanar faces, R+1 offsets for coincident cylinders, one fillet per call, concave-before-convex or vertical-before-horizontal order, `fit: reduce` for small R2 rounds, avoiding shells on filleted bodies or next to bores, avoiding sphere and draft joins, half body + mirror for fillets across a revolve seam. An intersect after a bore also gave the right volume. Build the drawing directly; keep checkpoints and analytic volume checks. The old rules, for a step that really fails: `references/rules-0.24-0.30.md`. Full list with what still fails: `solidcraft-speed-modeling-lessons` section 0.
 
 ## 1. Build order (fewest failures)
@@ -24,7 +24,7 @@ Fewest features and bodies possible. Fillets work best on one simple body; the k
 ## 2. Boolean rules
 - Risky steps (combine, big fillets) in their own call: a failed batch rolls back everything.
 - `Boolean retry: tool displacement` is a yellow flag: verify with `measure`.
-- Sheet-metal tools coplanar with a sheet face were not retested: keep a 0.5-1 mm margin there.
+- Sheet-metal tools coplanar with a sheet face: exact on 0.77 (cylinder, sketch cut, counterbore). On older releases keep a 0.5-1 mm margin.
 - Booleans touching swept bodies: `solidcraft-sweep-and-boolean-hangs`.
 
 ## 3. Fillets and chamfers: two regimes

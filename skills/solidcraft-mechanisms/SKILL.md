@@ -5,9 +5,9 @@ description: "Use when building, driving or animating an assembly or mechanism i
 
 # SolidCraft mechanisms
 
-Checked on SolidCraft 0.57 (synced with the official 0.57.0 skill; a revolute join, `joint.drive` and `joint.find_limits` re-run on 0.57: a 30 mm arm turned 90 deg moved its centre from (15, 0) to (0, 15) about the pin, exactly).
+Checked on SolidCraft 0.77 (synced with the official 0.77.0 skill; the worked example re-run on 0.77.0 gave every documented dof, stroke, centre of mass and stop).
 
-> Modified copy of the official 0.57.0 skill (first copied from 0.24.0): notes added, tool names mapped for 0.53-0.57 (table in `solidcraft-modeling/reference.md`), text shortened, reference split into a core and `reference/` files read on demand.
+> Modified copy of the official 0.77.0 skill (first copied from 0.24.0): notes added, tool names mapped for 0.53-0.77 (table in `solidcraft-modeling/reference.md`), text shortened, reference split into a core and `reference/` files read on demand.
 
 ## Overview
 An assembly is components placed by joints. Work the mechanism out as world points and axes first: every pin, slide and hinge, the parts it joins, the value expected at each pose. Give every joint origin by those coordinates; check each step against your own number. A drive that reports success can still have moved nothing. `reference.md`: origins, types, command shapes. `reference/`: gears and cams, motion studies, worked example, traps, reply sizes, animation, linked subassemblies. Parts themselves: `solidcraft-modeling`.
@@ -18,7 +18,7 @@ Closed-loop dof are counted, motion links carry through chains made in any order
 1. Read `reference.md` next to this file. In SolidCraft's own chat call `skill_reference {"skill":"solidcraft-mechanisms"}` instead. Not both: the built-in copy may name tools removed in 0.53 (map with the tool table in `solidcraft-modeling/reference.md`).
 2. **Open:** design not open? `doc.open {path}` (`new_tab: true` keeps the current one). Bridged and the current design is `dirty`: ask before opening anything.
 3. **Map it:** `inspect_design {"measure":false,"sketches":false}`, then `call_command joint.list`: `fixed` (grounded occurrences, always the root, 0), `dof` per occurrence, `conflicts`, joints, links, named origins (about 0.5 KB per joint), `rigid_groups` (one row per imported assembly moving as one; `component.unlock {component}` releases it). Many joints: `joint.list {"moving_only":true, "dof_free_only":true, "summary":true}` and more filters in `reference/traps-and-reply-cost.md`. `call_command motion.list` lists motion studies.
-4. **Existing design:** `edit.checkpoint` in its own call before moving bodies into components. `edit.restore_checkpoint {checkpoint}` goes back exactly, once: restoring uses it up, take a new one to go back again.
+4. **Existing design:** `edit.checkpoint` in its own call before moving bodies into components. `edit.restore_checkpoint {checkpoint}` goes back exactly, once: restoring uses it up, take a new one to go back again, or pass `keep: true`.
 5. **Plan:** the components and which is grounded; each joint (type, two occurrences, world point and axis, limits); each motion link and ratio; for each loop the relation to check (actuator stroke against hinge angle) and where it stops; the pose to return to before saving.
 
 ## Build, in stages
@@ -26,6 +26,7 @@ Closed-loop dof are counted, motion links carry through chains made in any order
    - Bodies in the root: `component.create {"name":..., "parent":"root", "activate":false}`, then `component.move_bodies {"bodies":[...], "component":...}`.
    - A part moving in two pieces (actuator barrel and rod) is two components.
    - A design saved in its own file: `component.insert_design {"path":..., "translate":[x,y,z]}` (`"reuse":true` places it again; `"structure":true` keeps its components as a linked subassembly, rigid until `component.link_mode ... flexible:true`): `reference/linked-subassemblies.md`.
+   - A bought part: `file.insert_step {path}` (`component.insert_design` does not read STEP). Place it by faces with `occurrence.align {occurrence, from_face, to_face}`. Many equal fasteners: `parts.insert` with `placements`, one call.
    - Ground the base: `occurrence.ground {"occurrence":"Frame:1", "grounded":true}`. The first top-level part is grounded when made: check `joint.list` `fixed`, unground (`"grounded":false`) if it is not the base. A grounded part refuses `occurrence.move`. Occurrences are `<component>:<n>`. Joint commands also take a component name (its first occurrence); `occurrence.ground` does not.
 2. **Open-chain joints in one batch.** Read `occurrence.properties` of each moving occurrence before and after. Something moved? Split the batch to find the joint.
 3. **Each loop-closing joint in its own call.** Check `conflicts` in its reply.
@@ -33,9 +34,10 @@ Closed-loop dof are counted, motion links carry through chains made in any order
 5. **Contact sets and the motion study.**
 
 ## Joints
-- **Origins by world coordinates:** `{"occurrence":..., "point":[x,y,z], "z":[ax,ay,az]}`. Always give `occurrence`; without it the nearest body is used. Same form on both sides; `frame`, `face`, `circle` and named origins: `reference.md`.
-- **Pass `flip: true`** when both origins are the same world point and axis (joining parts where they sit). Without it b's z mates against a's and b turns 180 degrees.
-- **Parts already in place:** `joint.as_built {"type":..., "a":..., "b":..., "at":{origin}, "name":..., "limits":[[min,max]]}` keeps them where they are.
+- **A pin, screw or shaft in a hole:** `{"occurrence":..., "circle":[x,y,z]}` on both parts: the joint follows the hole when a parameter moves it. A `point` does not, with no error: a hole moved 20 mm took its pin along with `circle` and left it behind with `point` (0.77). `circle` z points out of the round end, so a pin standing on the rim takes `flip: false`; `flip: true` turned it over.
+- **Origins by world coordinates,** where there is no hole or face: `{"occurrence":..., "point":[x,y,z], "z":[ax,ay,az]}`. Always give `occurrence`; without it the nearest body is used. Same form on both sides; `frame`, `face`, `edge` and named origins: `reference.md`.
+- **Pass `flip: true`** when both origins are the same world `point` and `z` (joining parts where they sit). Without it b's z mates against a's and b turns 180 degrees.
+- **Parts already in place:** `joint.as_built {"type":..., "a":..., "b":..., "at":{origin}, "name":..., "limits":[[min,max]]}` keeps them where they are. Give `at` as a `circle` for a part in a hole; otherwise the joint does not follow the hole.
 - **Values and limits:** degrees for angles, mm for distances. An angle turns right-handed about the joint's z. A drive past the limits is clamped to them: not a failure. A new joint starts at its `values` (default 0); outside the limits it starts at the nearer limit, so the part turns there when joined, and `warnings` say so. `value` drives the first value, `values` the listed ones; others keep theirs.
 - **Every chain must reach something grounded.** An ungrounded, unjoined chain holds one of its parts where the design has it and places the rest on their joints; only a drive does nothing there: `moved: false`, a `reason`, the unjoined part as `unconnected`. `joint.list` lists such chains under `floating`. Fix with `joint.rigid_group {"occurrences":["Frame:1", ...]}` or a joint to the grounded structure.
 

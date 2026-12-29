@@ -5,20 +5,20 @@ description: "Use when modelling a part from a drawing under time pressure in So
 
 # SolidCraft speed-modeling lessons
 
-Checked on SolidCraft 0.57 (section 0 retested on 0.53 on 2026-12-01 and spot-checked on 0.57 on 2026-12-07).
+Checked on SolidCraft 0.77 (section 0 retested on 0.53, spot-checked on 0.57, micro-tests re-run on 0.77.0 on 2026-12-29).
 
 Collected from about a dozen timed builds of SolidWorks Model Mania speed-modeling drawings (2001-2005 editions) plus a 2024 phase-1 part. The drawings and solution files belong to their authors and are not included. Only the lessons are. Each build was done blind from the drawing first and then redone after watching the author's solution video. Use with `solidcraft-modeling`, `solidcraft-robust-build-order` and `solidcraft-drawing-and-tutorial-reading`.
 
-## 0. Status on SolidCraft 0.53 (retested 2026-12-01) and 0.57 (spot-checked 2026-12-07)
-SolidCraft 0.40 moved to the solidcore kernel; 0.41-0.57 fixed many fillet, shell, boolean and draft cases. Most failures in sections 2-4 date from 0.24-0.30. Each was retested on 0.53 WITHOUT its workaround, and spot-checked on 0.57. Full list with numbers: `references/status-0.53-0.57.md`.
+## 0. Status on SolidCraft 0.53 (retested 2026-12-01), 0.57 (spot-checked 2026-12-07) and 0.77 (micro-tests 2026-12-29)
+SolidCraft 0.40 moved to the solidcore kernel; 0.41-0.57 fixed many fillet, shell, boolean and draft cases. Most failures in sections 2-4 date from 0.24-0.30. Each was retested on 0.53 WITHOUT its workaround, and spot-checked on 0.57. On 0.77 the micro-tests gave the same or better results, most in under 1 s. Full list with numbers: `references/status-0.53-0.77.md`.
 
 No longer needed (built first time, no hang, volume checked against an analytic value): avoiding coplanar faces; one fillet per call (3 fillet features in one batch took 5.4 s); `fit: reduce` for a base R2; fillet order; avoiding shells on filleted boxes or next to bores; R+1 offsets for coincident circular faces; avoiding sphere and draft joins; booleans on twisted, scaled sweeps; half body + mirror across a revolve seam; native `solid.draft` beside a loft (works on 0.57 in the cases tested; on 0.53 it failed with `offset is refused ... no certified bound`, so on 0.53 put the draft in the extrude `taper`: `-3 deg` narrows away from the sketch). Reopening a design with filleted cavities: 28 s instead of 3-4 minutes.
 
-Still needed (0.53; not retested on 0.57):
+Still needed (0.53; not retested on 0.57 or 0.77):
 - Fillets on a real knife edge or on edges running tangent into a neighbour are refused at once with the largest radius that fits (0.02-0.04 mm). `fit: reduce` finishes (22 s) but the radius is useless: skip and record.
 - An old design can rebuild differently on the new kernel: a fillet saved on 0.2x failed with `not a closed solid` until `timeline.edit {set: {tangent_chain: false}}`.
 
-Not retested: sheet-metal tools coplanar with a sheet face, very large sweeps (hundreds of faces) with revolve cuts. Still good practice: a checkpoint before risky steps, analytic volume checks, one body for fillets.
+New on 0.77: old designs with flat-state sheet-metal cuts can lose them on opening (`solidcraft-sheet-metal` section 8). Not retested: very large sweeps (hundreds of faces) with revolve cuts. Still good practice: a checkpoint before risky steps, analytic volume checks, one body for fillets.
 ## 1. Habits that worked
 - Save a checkpoint before fillets and before any heavy batch.
 - Order: flat parts and fillets, then holes, then spheres and cavities LAST.

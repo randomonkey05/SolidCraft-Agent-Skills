@@ -5,7 +5,7 @@ description: "Use when a SolidCraft assembly needs real purchasable parts (screw
 
 # Real hardware in assemblies (step.parts to SolidCraft)
 
-Checked on SolidCraft 0.57 (command options and reply fields checked against the 0.57 command docs; a real insert was last run on 0.25.1).
+Checked on SolidCraft 0.77 (`file.insert_step` re-run on 0.77.0 with an exported STEP; the catalog download itself was last run on 0.25.1).
 
 Adapted from the `step-parts` skill of earthtojake/text-to-cad (MIT, see NOTICE). The workflow and the helper script are rewritten for SolidCraft. Everything marked "verified" was run on SolidCraft 0.25.1 in October 2026.
 

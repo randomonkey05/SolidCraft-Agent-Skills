@@ -22,6 +22,8 @@ Rebuilds of the two silent sheet-metal tutorial videos by the YouTube channel [E
 - Selecting fewer than all the bottom edges is refused (`not supported yet: converting bodies that are not a plate of even thickness without bend edges`).
 - The solid uses the rebuild's own dimensions, not the video's (see the differences table in the reference note).
 
+**Updated for SolidCraft 0.77 (December 2026).** `Unfold1` in `phone-stand.json` now names the panel that stays (`fixed: [45, -40, 0]`). Without it, 0.77 holds the largest panel and the design opens without its cuts. The rebuilt volume is 34 735.6 mm3 (the 3MF mesh: 34 730.7).
+
 ## Names in the files
 
 Feature and body names are in Portuguese.

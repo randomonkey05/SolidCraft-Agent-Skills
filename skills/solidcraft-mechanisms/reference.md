@@ -11,10 +11,11 @@ Each of `a` and `b` in `joint.create` is one of:
 
 | Form | Shape | Notes |
 |---|---|---|
-| Point | `{"occurrence":"Wing","point":[0,30,0],"z":[1,0,0]}` | The usual form. `z` is the joint axis (default +Z). |
+| Point | `{"occurrence":"Wing","point":[0,30,0],"z":[1,0,0]}` | For a place with no hole or face. `z` is the joint axis (default +Z). Fixed in the part: does not follow a hole or face a parameter moves, and nothing reports it. |
 | Frame | `{"occurrence":"Wing","frame":{"origin":[0,30,0],"z":[1,0,0],"x":[0,1,0]}}` | `x` fixes where angle 0 is. |
-| Face | `{"occurrence":"Wing","face":[0,20,3]}` | Centre of the planar face through that point, axis along its normal. Follows the face when the part changes. |
-| Circle | `{"occurrence":"Actuator rod","circle":[0,32,0]}` | Centre of the round edge through that point, axis along the cylinder. Pick a point on the rim. |
+| Face | `{"occurrence":"Wing","face":[0,20,3]}` | Centre of the planar face through that point, axis along its normal. Follows that centre, not a hole in the face: a plate 12 mm longer at one end moves it 6 mm. |
+| Circle | `{"occurrence":"Actuator rod","circle":[0,32,0]}` | The form for a screw, pin or shaft in a hole. Centre of the round end there, axis out of it. Pick the rim, the wall or the centre. Follows the hole. Leave `z` out, or it may become a fixed point. |
+| Edge | `{"occurrence":"Wing","edge":[0,40,3]}` | Middle of the straight edge there; follows it. On a round edge use `circle`. |
 | Named | `"Hinge on frame"` | Made first with `joint.origin {"name":..., "occurrence":..., "point":[...], "z":[...]}`. |
 
 - `occurrence`: an occurrence name (`Wing:1`), an id, or a component name (its first occurrence). Without it the body nearest the point is used: the wrong part where two touch.
@@ -59,8 +60,9 @@ A slider's value grows as b moves along +z of its origin. Give both origins the 
 ```
 
 - `joint.create` and `joint.as_built` start at `values` (default 0); outside the limits, at the nearer limit, and `warnings` say the part turned when joined.
-- `joint.as_built` takes occurrences, not origins. `at` is the joint frame (default: b's component origin).
-- `joint.rigid_group` joins every occurrence to the first with a rigid as-built joint.
+- `joint.as_built` takes occurrences, not origins. `at` is the joint frame (default: b's component origin); as a `circle` it follows the hole.
+- `joint.rigid_group` joins every occurrence to the first with a rigid as-built joint; its parts do not follow a hole that moves.
+- `parts.insert {family, size, length, parent, placements:[{point, direction?}]}` puts one standard part at up to 1000 poses in one call, without joints; `at` seats parts in holes with a rigid joint each.
 - `joint.motion_link`: b = ratio·a + offset, clamped to b's limits; `ia`/`ib` pick a value of a multi-value joint; `joint.delete {"link": n}` removes link n. Units and the pinion formula: `reference/gears-and-cams.md`.
 - `joint.drive`: `values` drives the listed values in order (`Spindle` above is cylindrical: 30 degrees, then 5 mm); `value` the first; others keep theirs or follow in a closed loop. Clamped to limits. Reply: `values` as `joint.list` gives them (`{name, value, unit, limits}`), `moved`, and a `reason` when nothing can move.
 - `joint.reach` (inverse kinematics): moves the chain so point `at` reaches `point`, within limits, through links, loops kept closed. Reply: `reached`, `error_mm`, `values`, `moved`, `stopped_by_limit` or `stopped_by_loop`. Contact sets are not checked. Full options (`z`, `axis`, `joints`, `from`): `reference/traps-and-reply-cost.md`.
