@@ -1,6 +1,6 @@
 ---
 name: solidcraft-shell-and-tangent-arcs
-description: Use when applying solid.shell (hollowing, underside cavities, open face) in SolidCraft, or when a shell fails or hangs: causes, safe order, tangent-arc precision and the pocket-cut fallback.
+description: "Use when applying solid.shell (hollowing, underside cavities, open face) in SolidCraft, or when a shell fails or hangs: causes, safe order, tangent-arc precision and the pocket-cut fallback."
 ---
 
 # solid.shell in SolidCraft: how it works, how it fails, how to get around it

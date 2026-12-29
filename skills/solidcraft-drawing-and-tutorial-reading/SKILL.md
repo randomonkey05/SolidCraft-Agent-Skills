@@ -1,6 +1,6 @@
 ---
 name: solidcraft-drawing-and-tutorial-reading
-description: Use when a SolidCraft model must be built from a drawing, PDF, tutorial video or transcript: extract the geometry, plan numerically, build with checkpoints and verify with measure.
+description: "Use when a SolidCraft model must be built from a drawing, PDF, tutorial video or transcript: extract the geometry, plan numerically, build with checkpoints and verify with measure."
 ---
 
 # Reading drawings, PDFs, videos and transcripts for SolidCraft

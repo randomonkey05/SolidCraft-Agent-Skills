@@ -1,6 +1,6 @@
 ---
 name: solidcraft-robust-build-order
-description: Use when modeling any part in SolidCraft (not only timed tests): reliable build order, boolean and fillet traps, verification against analytic values, and parametric configuration generators.
+description: "Use when modeling any part in SolidCraft (not only timed tests): reliable build order, boolean and fillet traps, verification against analytic values, and parametric configuration generators."
 ---
 
 # SolidCraft: robust general modeling workflow
