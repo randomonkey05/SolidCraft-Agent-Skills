@@ -1,6 +1,6 @@
 ---
 name: solidcraft-delivery-gate
-description: Use before telling the user that a SolidCraft model, export or drawing is finished, ready to print or ready to send: checks that final files are fresh, non-empty and match the last measured design, re-checks holes, pockets and gears against the reference values, and separates verified from unverified claims.
+description: "Use before telling the user that a SolidCraft model, export or drawing is finished, ready to print or ready to send: checks that final files are fresh, non-empty and match the last measured design, re-checks holes, pockets and gears against the reference values, and separates verified from unverified claims."
 ---
 
 # Delivery gate
@@ -10,6 +10,10 @@ Checked on SolidCraft 0.57 (the commands it names checked against the 0.57 serve
 An export that succeeded only proves a file was written. Check the final files, not the working design, before saying "done".
 
 (Idea source: the final-verification, artifact-inspection and evidence-ledger gates of capwitf/mechanical-cad-skills, MIT. Rewritten for SolidCraft; no text copied.)
+
+## Files and names
+- One folder per model, all its files inside: the design (`.sc`), `.3mf`, `.stl`, a preview image, plus any drawing or DXF asked for.
+- Changes: same folder, new name (`model_v2`). Never overwrite an earlier version.
 
 ## Checks on the final files
 

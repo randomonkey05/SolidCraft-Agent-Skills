@@ -9,9 +9,9 @@ Checked on SolidCraft 0.57 (segmented edge flange, press-in hardware and model p
 
 SolidCraft also ships an official `solidcraft-sheetmetal` skill. What it adds (edge-flange `segments`, `offset`/`setback`/`extension`, `sheet.hardware`, `cut:"model"` perforation, DXF layers, shop chart values, internal flanges in holes, request-to-parameters recipes, a worked example): [`references/official-057-reference.md`](references/official-057-reference.md).
 
-Validated on seven parts (list in `references/validated-recipes.md`). `batch` takes the key `command` plus `params`, never `cmd`. Client defers tool schemas? Load them first. The two tutorial models (phone stand, converted block): [`references/elite-engineers-phone-stand-and-convert.md`](references/elite-engineers-phone-stand-and-convert.md); their files (3MF, design, flat pattern, bend table): [`examples/sheet-metal-tutorials/`](../../examples/sheet-metal-tutorials/README.md).
+Validated on seven parts (list in `references/validated-recipes.md`). `batch` takes the key `command` plus `params`, never `cmd`. Client defers tool schemas? Load them first. The two tutorial models (phone stand, converted block): [`references/elite-engineers-phone-stand-and-convert.md`](references/elite-engineers-phone-stand-and-convert.md); their files (3MF, design, flat pattern, bend table): [`examples/sheet-metal-tutorials/`](https://github.com/randomonkey05/SolidCraft-Agent-Skills/tree/main/examples/sheet-metal-tutorials).
 
-Habits: screenshot the folded and the flat state; one folder per model, `_v2` names for changes.
+Habits: screenshot the folded and the flat state; files and names: `solidcraft-delivery-gate`.
 
 **Flat-pack enclosures** (laser-cut plates, ear tabs, bend slits, perforation, side plates; e.g. a CD-ROM player enclosure): add [`solidcraft-sheet-metal-flatpack`](../solidcraft-sheet-metal-flatpack/SKILL.md): fold order and half-plane folds, the edge-flange default direction, the hole budget.
 

@@ -1,13 +1,13 @@
 ---
-name: solidcraft-engineering-drawing
-description: Use when asked for an engineering drawing, a dimensioned sheet, a shop drawing or "2D views" of a SolidCraft part: what a manufacturing drawing must contain, how to get views, dimensions and flat patterns out of SolidCraft, the classic SolidWorks A2 sheet template, which placeholder bodies to omit, and a read-back checklist.
+name: "solidcraft-engineering-drawing"
+description: "Use when asked for an engineering drawing, a dimensioned sheet, a shop drawing or \"2D views\" of a SolidCraft part: what a manufacturing drawing must contain, how to get views, dimensions and flat patterns out of SolidCraft, the classic SolidWorks A2 sheet template, which placeholder bodies to omit, and a read-back checklist."
 ---
 
 # Engineering drawings from SolidCraft
 
 Checked on SolidCraft 0.57 (native drawing commands tested on a sheet-metal part; the DXF-view route last tested on 0.25).
 
-The content checklist is adapted from the `engineering-drawing` skill of earthtojake/text-to-cad (MIT, see NOTICE). This skill covers what a drawing must contain and how to get it out of SolidCraft. SolidCraft 0.25 had no sheet layout, so the sheet came from `assets/sheet-template-a2.dxf`; SolidCraft 0.57 makes drawings itself (`drawing.*` commands: ISO sheets, title block, views, dimensions, notes, a checker and PDF/DXF export). Use the native drawing by default, and the DXF template when the user wants the SolidWorks-classic house sheet or will finish the sheet in a drafting program.
+The content checklist is adapted from the `engineering-drawing` skill of earthtojake/text-to-cad (MIT, see NOTICE). This skill covers what a drawing must contain and how to get it out of SolidCraft. SolidCraft 0.25 had no sheet layout, so the sheet came from `assets/sheet-template-a2.dxf`; SolidCraft 0.57 makes drawings itself (`drawing.*` commands: ISO sheets, title block, views, dimensions, notes, a checker and PDF/DXF export). Default: a native SolidCraft drawing on the house sheet (SolidWorks-classic layout saved once with `drawing.template.save`). Until that template exists, or when the sheet will be finished in a drafting program, use `assets/sheet-template-a2.dxf`. Use the plain ISO template only when the user asks.
 
 A drawing is a document derived from the part. Every number on it should come from the model (measured), not retyped, so that changing the model changes the drawing.
 
@@ -26,7 +26,7 @@ A drawing is a document derived from the part. Every number on it should come fr
 - **Sketch outlines**: `sketch.export_dxf` for a single profile.
 
 ## What a good drawing contains
-1. **Sheet**: ISO size (A4 297 x 210, A3 420 x 297 mm), frame, third-angle projection unless the shop works in first angle (state it).
+1. **Sheet**: ISO size (A4 portrait 210 x 297, A3 landscape 420 x 297 mm), frame, third-angle projection unless the shop works in first angle (state it).
 2. **Views**: enough to define the part: usually front, top and right, plus an isometric in the free corner for orientation. Hidden lines dashed where features are behind faces. Centre marks on every hole and revolved feature. No dashed tangent edges for fillets or cylinder seams.
 3. **Dimensions**, measured from the geometry, placed where the feature is visible: overall size in each view, feature positions and sizes, then holes as callouts (through or depth, counterbore, countersink, thread such as M3x0.5). Add a tolerance or fit only where the function requires one. Dimension each feature once. Do not chain tolerances in a way that accumulates.
 4. **Notes**: numbered, few and short. Put the general tolerance as note 1 (the standard and class, for example ISO 2768-m). Add edge treatment ("break sharp edges"), finish, heat treatment and the material and thickness here if not in the title block.
@@ -66,7 +66,7 @@ The candidate placeholders of the reference model `playseat-wood.STEP` are liste
 - Revision and date match the saved design name (`name_v2`).
 
 ## Producing the document
-Default: a native SolidCraft drawing exported as PDF (and DXF if the shop wants it), after `drawing.check` is clean. If the user wants the SolidWorks-classic sheet exactly, either save it once as a native template (`drawing.template.save`) built from the layout above, or hand over the DXF views placed in `assets/sheet-template-a2.dxf` plus a dimension table. Say which one you made.
+Default: a native SolidCraft drawing on the house sheet, exported as PDF (and DXF if the shop wants it), after `drawing.check` is clean. No house template yet? Build it once from the layout above and save it (`drawing.template.save`), or hand over the DXF views placed in `assets/sheet-template-a2.dxf` plus a dimension table. Say which one you made.
 
 ## Source
 Upstream skill: https://github.com/earthtojake/text-to-cad/tree/main/skills/engineering-drawing

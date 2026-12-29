@@ -1,6 +1,6 @@
 ---
 name: solidcraft-{topic}
-description: Use when {the situation in the user's words: the request, the command, or the failure that should load this skill}: {what the skill gives, in a few words}.
+description: "Use when {the situation in the user's words: the request, the command, or the failure that should load this skill}: {what the skill gives, in a few words}."
 ---
 
 # {Title that names the skill and its job}

@@ -1,6 +1,6 @@
 ---
-name: solidcraft-checking
-description: Use alongside solidcraft-modeling and solidcraft-editing whenever you build, change or port a SolidCraft design. Checks for errors SolidCraft does not report (parameter ranges, every allowed value, exact STEP comparison), regression tests, designs kept in git, porting from build123d, CadQuery, OpenSCAD or STEP.
+name: "solidcraft-checking"
+description: "Use alongside solidcraft-modeling and solidcraft-editing whenever you build, change or port a SolidCraft design. Checks for errors SolidCraft does not report (parameter ranges, every allowed value, exact STEP comparison), regression tests, designs kept in git, porting from build123d, CadQuery, OpenSCAD or STEP."
 ---
 
 # SolidCraft checking
@@ -34,6 +34,12 @@ In `$SKILL/scripts/`:
 6. **Kept in a repo.** Save as `<name>.json` with `run.py build.json --save <name>.json`: a `.json` design stays plain JSON when it is saved again, so git diffs stay readable. Saving over a file leaves `<name>.json.bak`, so ignore `*.bak`. An assembly of linked designs or STEP files: save it with `file.save {linked_bodies: false}` so git diffs stay small (details: `reference/linked-designs-in-git.md`). From then on the design file is the source, and changes go into it with `--in <design> --save <design>`. Copy `$SKILL/templates/test_design.py` next to the design, fill in its cases, set its tolerance as its comment says, and run it until it passes. Expected values come from an exact reference when porting, from hand calculation for simple shapes, or from a build the user has reviewed. After a change, update frozen values only where the change is meant to change them.
 
 7. **Analytic check of corner fillets.** For fillets where edges meet at a vertex, compute the volume from the formulas in `solidcraft-modeling` (`reference/fillets-at-corners.md`) and compare it with `measure`. On 0.57 a 40 mm cube with R5 on all 12 edges measured 61 592.18 mm3 and R19 35 999.60 mm3, both within 0.001 % of the rounded-box formula (0.29.0 was up to 0.025 % off). A larger gap or a changed face count means the fillet is wrong.
+8. **Holes, walls and soundness, on every finished part.** Volume cannot place a feature: on 0.77.0 two 60 x 40 x 10 plates with two dia 6 holes both measured 23 434.51 mm3, one with a hole 6 mm out of place. Write the expected values first, from the request and not from the model, then run:
+   - `inspect.holes {}`: compare `diameter`, `depth`, `through` and `center` of every hole, and the `quantity` in `groups`. `unchecked` must be empty.
+   - `inspect.thickness {"min":"1.2 mm","places":5}`, with `min` set to the wall the process needs. `complete: false` is no pass: send it again until `complete: true`. `thin_places` gives the thickness, face and point of each thin wall (on the plate above, the 1 mm left beside the misplaced hole). Add `edge_margin:"0.5 mm"` when the points are only on sharp edges. It does not finish inside a `dry_run` batch: run it on the kept design. `{"clear":true}` turns the colours off.
+   - `inspect.check_body {}`: `verdict` must be `sound` and `complete` true.
+   Fix what fails, then run all three again. Report any check that did not complete.
+
 ## Traps
 
 1. **Zero distance.** A horizontal or vertical dimension driven to 0 keeps the side its point was drawn on: the next value puts the point back there. So does a distance between two points (`type="distance"`) that a horizontal or vertical constraint holds level or plumb; a distance whose direction other constraints fix has no side to lose. Still check every distance expression against the whole allowed range of each parameter in it, counts included: only the positions catch a point that ended up on the other side (the bounding box, or the geometry against a reference); the volume never changes, and the centre of mass can stay the same. For a point on an axis, pass `x=None` or `y=None` to `place`: it aligns the point instead of dimensioning it.
@@ -52,4 +58,4 @@ In `$SKILL/scripts/`:
 - `sketch.polygon.circumscribed` with 6 sides and `angle: 0` puts vertices up and down and flat sides facing ±x.
 - A pattern of a join or cut feature repeats that join or cut. Put every join before the cuts that must stay open: a later join fills them.
 - When a timeline feature fails, `solidcraft-cli run` writes nothing and the error names the feature. `run --in` and `snapshot` also accept a command script in place of a design.
-- To build in the user's open app, see the bridged mode in [docs/mcp.md](https://github.com/bherbruck/solidcraft/blob/main/docs/mcp.md): the app and the server both start with extra flags, so ask the user.
+- To build in the user's open app, see the bridged mode in [docs/mcp.md](https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md): the app and the server both start with extra flags, so ask the user.

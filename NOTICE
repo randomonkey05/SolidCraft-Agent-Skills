@@ -28,6 +28,9 @@ In the 0.57.0 sync the upstream changes since 0.24.0 were merged into these
 copies with the same tool-name mapping; new upstream sections went into new
 on-demand files (solidcraft-modeling/reference/command-scripts.md and
 more-features.md, solidcraft-mechanisms/reference/linked-subassemblies.md).
+Also in December 2026, notes from a spot check on SolidCraft 0.77.0 were added to
+solidcraft-modeling, and a step on holes, walls and body soundness to
+solidcraft-checking.
 
 skills/solidcraft-sheet-metal/references/official-057-reference.md is adapted
 from the reference.md of the official `solidcraft-sheetmetal` skill of the same
